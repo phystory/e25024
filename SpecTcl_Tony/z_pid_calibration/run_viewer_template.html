@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>e25024 · Calibrated Z run viewer</title>
+<style>
+:root{color-scheme:light;--ink:#173248;--muted:#496377;--border:#bacbd5;--accent:#006960}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f7;color:var(--ink);font:15px/1.4 Inter,"Segoe UI",Arial,sans-serif}
+main{max-width:1820px;margin:0 auto;padding:clamp(12px,2vw,28px)}
+header,.toolbar,.navigation,.actions,.facts{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+header,.toolbar{justify-content:space-between}
+header{align-items:baseline;margin-bottom:14px}
+h1{margin:0;font-size:clamp(23px,2.5vw,36px);line-height:1.12;letter-spacing:-.025em}
+.experiment{font-weight:650;color:var(--accent)}
+.toolbar{margin-bottom:10px}
+button,select,.download{min-height:38px;padding:6px 12px;border:1px solid #9bb1bf;border-radius:5px;background:white;color:var(--ink);font:inherit}
+button,select,.download{cursor:pointer}
+button:hover:enabled,.download:hover,select:hover{border-color:#507388;background:#edf5f6}
+button:disabled{opacity:.42;cursor:default}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #d99a26;outline-offset:2px}
+select{font-weight:650;min-width:110px}
+.download{text-decoration:none;display:inline-flex;align-items:center;background:#174968;color:white;border-color:#174968}
+.download:hover{color:#173248}
+.count,.keys{color:var(--muted);font-size:13px}
+.stage{overflow:auto;background:white;border:1px solid var(--border);border-radius:6px;min-width:0;scrollbar-gutter:auto}
+.stage img{display:block;width:auto;height:auto;max-width:100%;max-height:max(260px,calc(100dvh - 185px));margin:auto;cursor:zoom-in}
+.stage.native{max-height:max(260px,calc(100dvh - 185px))}
+.stage.native img{max-width:none;max-height:none;margin:0;cursor:zoom-out}
+.facts{font-size:14px;margin-top:10px;gap:6px 20px;font-variant-numeric:tabular-nums}
+.keys{margin-left:auto}
+#status{color:#914d1b}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:650px){header{margin-bottom:12px}.toolbar{align-items:flex-start}.navigation,.actions{gap:6px}button,select,.download{padding:5px 9px}.stage img{max-height:none}.stage.native{max-height:65dvh}.keys{margin-left:0}.facts{font-size:13px}}
+__AME_STYLE__
+.stage img{max-height:max(260px,calc(100dvh - 279px))}.stage.native{max-height:max(260px,calc(100dvh - 279px))}.stage.native img{max-height:none}
+@media(max-width:650px){.stage img{max-height:none}.stage.native{max-height:65dvh}}
+</style></head><body><main>
+<header><h1>PID run viewer</h1><span class="experiment">e25024 / ARIS</span></header>
+<div class="toolbar">
+<nav class="navigation" aria-label="Select a spectrum">
+<button type="button" id="prev" aria-label="Previous run">← Previous</button>
+<label class="sr" for="run">Run number</label><select id="run"></select>
+<button type="button" id="next" aria-label="Next run">Next →</button><span id="count" class="count"></span>
+<label for="view">View</label><select id="view"><option value="overview">Full spectrum + Xe</option><option value="upper">Upper-band PID</option></select>
+</nav>
+<div class="actions"><button type="button" id="zoom" aria-pressed="false">Actual size</button>
+<a id="download" class="download">Download PNG</a></div></div>
+__AME_CONTROLS__
+<div id="stage" class="stage"><img id="spectrum" width="2618" height="1393" alt="Calibrated Z vs A/q"></div>
+<footer class="facts"><span id="centroids"></span><span id="status"></span><a id="run-map">Explore peaks in the PID map</a><a id="upper-map">Upper-band assignments for this run</a><span class="keys">Use ← and → to switch runs.</span></footer>
+<p class="sr" id="announcement" role="status" aria-live="polite"></p>
+</main><script type="application/json" id="run-images">__RUN_IMAGES__</script>
+<script>
+__AME_SCRIPT__
+</script><script>
+'use strict';
+const gallery=JSON.parse(document.getElementById('run-images').textContent);
+const {runs}=gallery;
+let panels=gallery.panels;
+const byId=id=>document.getElementById(id);
+const select=byId('run'),stage=byId('stage'),plot=byId('spectrum'),zoom=byId('zoom');
+let index=-1;
+for(const r of runs)select.add(new Option('Run '+r.n,String(r.n)));
+const ame=new AmeOverlay(gallery.ame,renderGallery);
+let revision=0,loadedRun=null,basePromise=null,objectUrl=null;
+let pointedPeak=null,runPeaks=[];
+const settings={overview:{mode:'both',ion:'0',scale:'nominal',a:'135'},upper:{mode:'limit',ion:'all',scale:'nominal',a:'135'}};
+let view='overview';
+byId('view').onchange=()=>{
+  for(const k of Object.keys(settings[view]))settings[view][k]=ame.node(k).value;
+  view=byId('view').value;panels=view==='upper'?gallery.upperPanels:gallery.panels;
+  for(const [key,value] of Object.entries(settings[view]))ame.node(key).value=value;
+  pointedPeak=null;ame.activeRow=null;ame.lookupMessage='';setZoom(false);ame.update();
+};
+ame.getPeaks=()=>runPeaks;
+ame.openPeak=id=>{
+  pointedPeak=runPeaks.find(p=>p.id===id);
+  if(!pointedPeak)return;
+  renderGallery();
+  const panel=[...panels].reverse().find(p=>AmeOverlay.inside(pointedPeak.a,pointedPeak.z,p.box));
+  if(panel){
+    const [x,y,w,h]=panel.rect,[lo,hi,b,t]=panel.box;
+    setZoom(true,[x+w*(pointedPeak.a-lo)/(hi-lo),y+h*(t-pointedPeak.z)/(t-b)]);
+  }
+};
+function showImage(url,name){
+  plot.src=url;plot.style.visibility='';
+  byId('download').href=url;byId('download').download=name;
+  if(objectUrl&&url!==objectUrl)URL.revokeObjectURL(objectUrl);
+  objectUrl=url.startsWith('blob:')?url:null;
+}
+async function renderGallery(){
+  if(index<0)return;
+  const current=++revision,r=runs[index],upper=view==='upper',asset=upper?r.upper:r;
+  ame.refresh(panels.map(p=>p.box),panels[0].box);
+  plot.alt='Run '+r.n+', '+(upper?'upper-band calibrated Z vs A/q with isotope candidates':'calibrated Z vs A/q with full spectrum and Xe detail')+' and AME2026 overlays.';
+  const preset=upper?ame.mode==='limit'&&ame.states.join()==='0,1,2':ame.mode==='both'&&ame.massA===135&&ame.states.join()==='0';
+  if(preset&&ame.scale==='nominal'&&!ame.activeRow&&!pointedPeak&&
+       !(ame.picked&&ame.selected?.kind==='isobar')){
+    showImage('data:image/png;base64,'+asset.image,asset.filename);return;
+  }
+  byId('download').removeAttribute('href');
+  if(loadedRun!==asset.filename){
+    loadedRun=asset.filename;const base=new Image();base.src='data:image/png;base64,'+asset.base;
+    basePromise=base.decode().then(()=>base);
+  }
+  const base=await basePromise;if(current!==revision)return;
+  const out=document.createElement('canvas');out.width=base.width;out.height=base.height;
+  const c=out.getContext('2d');c.drawImage(base,0,0);
+  for(const p of panels){
+    const [x,y,w,h]=p.rect;
+    ame.draw(c,[x*out.width,y*out.height,w*out.width,h*out.height],p.box,out.width/1450);
+    if(pointedPeak&&AmeOverlay.inside(pointedPeak.a,pointedPeak.z,p.box)){
+      const [lo,hi,b,t]=p.box,px=(x+w*(pointedPeak.a-lo)/(hi-lo))*out.width,py=(y+h*(t-pointedPeak.z)/(t-b))*out.height;
+      c.beginPath();c.arc(px,py,12,0,2*Math.PI);c.strokeStyle='#724c12';c.lineWidth=3;c.stroke();
+    }
+  }
+  c.font='22px "Segoe UI", sans-serif';c.fillStyle='#274658';
+  c.fillText(ame.caption()+(pointedPeak?'   ·   '+pointedPeak.id:''),out.width*.059,out.height*(upper ? .102 : .986),out.width*.89);
+  if(ame.mode!=='off'&&ame.states.length>1){
+    let left=out.width*.60;
+    for(const n of ame.states){c.fillStyle=ame.data.colors[n];c.fillRect(left,out.height*.04,26,4);
+      c.fillText(ame.data.states[n],left+34,out.height*.045);left+=out.width*.128;}
+  }
+  const blob=await new Promise(resolve=>out.toBlob(resolve,'image/png'));if(current!==revision||!blob)return;
+  const suffix=[ame.mode,ame.node('ion').value,ame.scale,ame.isobar&&ame.validA?'A'+ame.massA:''].filter(Boolean).join('-');
+  showImage(URL.createObjectURL(blob),asset.filename.replace('.png','_ame-'+suffix+'.png'));
+}
+
+function show(i){
+  if(i===index)return;
+  index=i;
+  const r=runs[i];
+  pointedPeak=null;runPeaks=gallery.peaks.map((p,j)=>({...p,count:r.counts[j]}));
+  select.value=String(r.n);
+  plot.style.visibility='hidden';
+  byId('run-map').href='aris_z_pid_map_en.html?run='+r.n;
+  byId('upper-map').href='aris_z_pid_map_en.html?region=upper&run='+r.n;
+  renderGallery();
+  byId('prev').disabled=i===0;byId('next').disabled=i===runs.length-1;
+  byId('count').textContent=(i+1)+' of '+runs.length;
+  const cent=v=>v==null?'—':v.toFixed(3);
+  byId('centroids').textContent='Calibrated Z centroids   ·   ¹³⁵Xe  '+cent(r.xe135)+'   ·   ¹³⁶Xe  '+cent(r.xe136);
+  byId('status').textContent=r.status==='accepted'?'':r.status+(r.reason?' · '+r.reason:'');
+  byId('announcement').textContent='Showing run '+r.n;
+  document.title='Run '+r.n+' · e25024 calibrated Z';
+}
+function fromAddress(){
+  const n=new URLSearchParams(location.hash.slice(1)).get('run');
+  const i=runs.findIndex(r=>String(r.n)===n);
+  show(Math.max(0,i));
+  if(i<0)location.replace('#run='+runs[0].n);
+}
+function go(i){
+  if(i<0||i>=runs.length||i===index)return;
+  show(i);location.hash='run='+runs[i].n;
+}
+select.addEventListener('change',()=>go(select.selectedIndex));
+byId('prev').onclick=()=>go(index-1);
+byId('next').onclick=()=>go(index+1);
+window.addEventListener('hashchange',fromAddress);
+
+function setZoom(native,point){
+  stage.classList.toggle('native',native);
+  zoom.textContent=native?'Fit to window':'Actual size';
+  zoom.setAttribute('aria-pressed',String(native));
+  if(native&&point){
+    stage.scrollLeft=point[0]*plot.offsetWidth-stage.clientWidth/2;
+    stage.scrollTop=point[1]*plot.offsetHeight-stage.clientHeight/2;
+  }else{
+    stage.scrollLeft=0;stage.scrollTop=0;
+  }
+}
+zoom.onclick=()=>setZoom(!stage.classList.contains('native'));
+plot.onclick=e=>{
+  const rect=plot.getBoundingClientRect();
+  setZoom(!stage.classList.contains('native'),[(e.clientX-rect.left)/rect.width,(e.clientY-rect.top)/rect.height]);
+};
+document.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.closest?.('select,input,textarea'))return;
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.preventDefault();go(index+(e.key==='ArrowRight'?1:-1));
+  }else if(e.key==='Escape'&&stage.classList.contains('native')){setZoom(false);}
+});
+fromAddress();
+</script></body></html>

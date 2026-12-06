@@ -1,0 +1,255 @@
+﻿e25024 | ARIS PID v2 | gated on E_GATE0
+Source spectrum: aris_pid_v2.png. Reference: aris_pid_v2_135xe_cut.png.
+Horizontal axis: PID.AOQ (displayed A/q, 2.30–2.80). Vertical axis: PID.Q (displayed charge estimator, 20–80).
+Coordinate origin for pixel columns: top left of the original 2524 x 1369 spectrum screenshot.
+Positions are display-density modes, not event-weighted centroids. Only the reported 135Xe gate values are integration results.
+Integrated reference gate   135Xe54+    centroid (2.50086, 53.03323)    FWHM (0.00152, 0.58577).
+Delayed-gamma reference   136Xe54+    381 and 197 keV associated with blob 2 in the shift report. The cross-plot association to ARIS v2 is inferred.
+Independent Z–A/q attachment Aq_resolution.jpg: 135Xe ROI (2.5004, 54.016); proposed 136Xe ROI (2.5211, 53.978).
+Independent Q–A/q attachment Q_Aq.jpg: 135Xe ROI (2.5004, 53.013). The Z coordinate and Q coordinate have different meanings.
+The attached all.jpg includes Z vs A/q and Z vs Z−q. The earlier instrument/gamma panels and the Brief Summary tune supply context and were not numerically transferred between calibrations.
+Group IDs H / M / L denote the upper, central and lower bands. IDs run left to right within each band.
+
+Reading the assignments
+cut / gamma = reference ion. The gamma tag applies to the isotope identity; individual events in this Q–A/q cut are not all tagged isomers.
+Z-supported candidate = Xe-anchored (A,q) and a compatible independent Z peak at the same A/q suggest the fully stripped ion. The two projections do not identify Z and q in coincidence.
+A,q candidate / Z open = an integer (A,q) working assignment; bare, H-like and He-like columns are conditional illustrations of isobars with 0, 1 and 2 bound electrons. The isotope names in those columns have no separate Z confirmation.
+Z slice only = Z peaks in the attachment at the same displayed A/q with a compatible Q peak in the Q attachment. The Z peaks can belong to neighboring groups in the same slice.
+Unassigned = a retained peak with no accepted assignment. Empty fields mean no assignment under the stated tests.
+High-band examples test the reported Tb/Dy lines only, for 0–3 retained electrons, |displayed A/q − A/q_integer| ≤ 0.0016 and a nearby Z peak. These are arithmetic checks on the nominal scale, not adopted PIDs. The last field shows the mass after a linear Xe-scale extrapolation at the same q to expose the scale dependence.
+No event counts or gate efficiency are inferred from the displayed colors.
+
+Method
+Modes were found from the original display palette with Gaussian smoothing for detection (3.7 px x, 4.3 px y); local maxima needed contrast above the 13-pixel background. Locations were checked at 5.25 x 5.7 px or recovered where Q_Aq.jpg independently resolved a peak. Repeated maxima were suppressed. Weak fluctuations / unresolved shoulders are outside the inventory.
+A,q were fitted only in the Xe-connected band, x = 2.397–2.653, Q = 50.0–62.4. Charge parity around A/q = 2.5 and the measured one-mass Xe spacing (~0.0206 on the displayed axis) give initial integer indices. The local Xe spacing differs from the ideal 1/54 = 0.01852.
+Empirical charge model: Q0 = 53.03323, x0 = 2.50086, d = (Q − Q0)/8, t = (x − x0)/0.1. q_fit = 54 + 11.22322*d − 2.24928*t − 0.77219*d² − 0.46724*t*d − 0.02969*t².
+Empirical displayed-x model: u = (A/q − 2.5)/0.1, v = (q − 54)/8. x_fit = x0 + 0.11127364*u + 0.00070797*v − 0.00044095*u² − 0.00076146*u*v − 0.00034345*v².
+Acceptance requires |q_fit − q| ≤ 0.32, |x_display − x_fit| ≤ 0.00145, agreement with the simpler charge model and agreement in at least 16 of 17 subset refits. These are internal consistency cuts, not probabilities.
+For Z-supported candidates, an attachment Z peak falls within 0.38 Z units of the bare-ion Z. A matching Q peak or stronger Z contrast is also required. The table gives the measured Z peak and any Q reference independently read from the attachment.
+The high and low branches were not assigned by extending this central-band model. The shift report notes a ~5 GeV TKE offset and run-dependent IC response. Its reported sigma(A/q) ~0.0008 characterizes peak width, not the absolute mass scale.
+
+Inventory   220 groups   135Xe cut = 1   136Xe gamma / position matched = 1   Z-supported candidate = 14   A,q candidate / Z open = 106   Z slice only / A,q open = 20   Unassigned = 78
+Mail: e25024 Shift Summary
+Mail: Brief Summary
+
+group_id	Aq_display_mode	Q_display_mode	source_x_px	source_y_px	status	A_candidate	q_candidate	bare_or_reference	H_like_if_Z=q+1	He_like_if_Z=q+2	Z_attachment_peaks	Q_attachment_peak	Qfit_minus_q	Aq_display_minus_fit	nominal_Tb_Dy_examples	nominal_Aq_residual	A_at_same_q_Xe_extrapolation
+H01	2.54166	66.77	1415.2	274.0	Unassigned							66.789					
+H02	2.54915	67.21	1447.1	267.0	Unassigned							67.276					
+H03	2.55031	66.15	1452.1	284.0	Unassigned							66.030					
+H04	2.55800	66.59	1484.9	276.9	Z slice only / A,q open						68.574	66.545					
+H05	2.55939	65.40	1490.8	296.0	Z slice only / A,q open						67.655	65.408					
+H06	2.56504	67.70	1514.9	259.1	Z slice only / A,q open						69.404	67.736					
+H07	2.56691	66.10	1523.0	284.8	Unassigned						68.507						
+H08	2.56823	64.78	1528.6	305.9	Z slice only / A,q open						68.507	64.758					
+H09	2.57443	66.77	1555.0	274.1	Z slice only / A,q open						68.260	67.005					
+H10	2.57582	65.90	1561.0	288.0	Z slice only / A,q open						67.767	65.895					
+H11	2.58072	68.26	1581.9	250.2	Unassigned							68.440					
+H12	2.58280	67.07	1590.8	269.2	Z slice only / A,q open						66.444,67.386,68.462	67.249					
+H13	2.58309	66.28	1592.0	281.9	Z slice only / A,q open						66.422,67.386,68.439	66.437			168Dy65+	-0.001524	167
+H14	2.58988	67.52	1621.0	262.1	Z slice only / A,q open						66.556	67.520					
+H15	2.59246	66.02	1632.0	285.9	Z slice only / A,q open						66.691,67.655	65.651					
+H16	2.59500	64.47	1642.8	310.8	Unassigned						67.520						
+H17	2.59648	68.87	1649.2	240.4	Z slice only / A,q open						69.426	68.982					
+H18	2.59861	66.96	1658.2	271.0	Z slice only / A,q open						67.610	66.897					
+H19	2.60203	65.65	1672.9	292.0	Unassigned							65.732					
+H20	2.60500	63.83	1685.6	321.1	Z slice only / A,q open						66.578,68.372	63.972					
+H21	2.60562	68.20	1688.2	251.2	Z slice only / A,q open						66.511	68.332					
+H22	2.60908	66.08	1702.9	285.0	Z slice only / A,q open						66.668	66.139					
+H23	2.61211	64.97	1715.9	302.9	Z slice only / A,q open						65.839	64.974					
+H24	2.61541	67.40	1730.0	264.0	Unassigned						66.018						
+H25	2.61893	65.46	1745.0	295.0	Z slice only / A,q open						65.771	65.435			165Dy63+	-0.000122	164
+H26	2.62238	64.33	1759.8	313.1	Unassigned												
+H27	2.62546	66.64	1772.9	276.0	Unassigned												
+H28	2.62899	65.52	1787.9	294.1	Unassigned												
+H29	2.63162	68.09	1799.2	252.9	Z slice only / A,q open						65.659	68.142					
+H30	2.63299	63.66	1805.0	323.9	Z slice only / A,q open						65.682	63.675					
+H31	2.63558	65.96	1816.1	287.0	Unassigned							66.003					
+H32	2.63973	64.83	1833.8	305.0	Unassigned							64.947					
+H33	2.64183	67.33	1842.8	265.1	Z slice only / A,q open						66.601	67.249					
+H34	2.64612	65.27	1861.1	298.0	Unassigned												
+H35	2.65057	64.15	1880.1	315.9	Unassigned												
+H36	2.65219	66.58	1887.0	277.0	Unassigned							66.761					
+H37	2.65711	64.59	1908.0	308.9	Unassigned							64.541					
+H38	2.66182	63.52	1928.1	326.1	Unassigned												
+H39	2.66319	65.83	1933.9	289.0	Unassigned												
+H40	2.66815	64.71	1955.1	307.0	Unassigned							64.758					
+H41	2.67347	62.85	1977.8	336.9	Unassigned												
+H42	2.67441	65.09	1981.9	301.0	Unassigned												
+H43	2.67982	64.03	2005.0	317.9	Unassigned												
+H44	2.68590	64.41	2030.9	311.8	Unassigned												
+H45	2.69175	63.35	2055.9	328.9	Unassigned												
+L01	2.30156	43.43	390.2	648.0	Unassigned												
+L02	2.30271	46.80	395.1	594.0	Unassigned												
+L03	2.30852	42.61	419.9	661.1	Unassigned												
+L04	2.30906	45.99	422.2	607.0	Unassigned												
+L05	2.31539	41.88	449.2	672.9	Unassigned												
+L06	2.31576	45.06	450.8	621.9	Unassigned												
+L07	2.32261	47.86	480.0	577.0	Unassigned												
+L08	2.32285	44.25	481.0	634.9	Unassigned												
+L09	2.32938	46.93	508.9	592.0	Unassigned												
+L10	2.32985	43.43	510.9	648.0	Unassigned												
+L11	2.33623	46.05	538.2	606.0	Unassigned												
+L12	2.33737	42.67	543.0	660.1	Unassigned												
+L13	2.34348	45.12	569.1	621.0	Unassigned												
+L14	2.34488	41.93	575.1	672.1	Unassigned												
+L15	2.35120	44.31	602.1	634.0	Unassigned												
+L16	2.36709	42.75	669.9	659.0	Unassigned												
+L17	2.39779	48.98	801.0	559.0	Unassigned												
+L18	2.40601	48.17	836.0	572.0	Unassigned												
+L19	2.42706	49.17	925.9	556.0	Unassigned												
+L20	2.43642	48.17	965.9	572.0	Unassigned							48.240					
+L21	2.44600	47.24	1006.8	587.0	Unassigned												
+L22	2.45606	46.42	1049.7	600.1	Unassigned												
+L23	2.45757	49.30	1056.2	554.0	Unassigned							49.215					
+L24	2.46764	48.36	1099.2	569.0	Unassigned							48.429					
+L25	2.47839	47.55	1145.0	582.0	Unassigned												
+L26	2.48960	49.80	1192.9	546.0	Unassigned							50.000					
+M01	2.34627	55.35	581.0	457.0	Unassigned												
+M02	2.35306	54.73	610.0	466.9	Unassigned												
+M03	2.35820	56.28	632.0	442.2	Unassigned												
+M04	2.35983	54.17	638.9	476.0	Unassigned												
+M05	2.36473	55.67	659.8	451.8	Unassigned							55.714					
+M06	2.36685	53.60	668.9	485.1	Unassigned												
+M07	2.37152	55.16	688.8	460.0	Unassigned												
+M08	2.37409	53.16	699.8	492.2	Unassigned							53.276					
+M09	2.37605	56.60	708.1	436.9	Unassigned							56.607					
+M10	2.37857	54.55	718.9	469.9	Unassigned												
+M11	2.38176	52.75	732.5	498.7	Unassigned												
+M12	2.38179	51.11	732.6	525.0	Unassigned												
+M13	2.38301	56.04	737.9	445.9	Unassigned												
+M14	2.38588	53.98	750.1	478.9	Unassigned												
+M15	2.38961	49.93	766.0	543.9	Unassigned												
+M16	2.39006	55.48	768.0	454.9	Unassigned												
+M17	2.39359	53.41	783.0	488.0	Unassigned												
+M18	2.39424	56.97	785.8	431.0	Unassigned							56.851					
+M19	2.39753	54.92	799.9	463.9	A,q candidate / Z open	142	59	142Pr59+	142Nd59+	142Pm59+		54.955	0.011	0.000029			
+M20	2.40129	56.41	815.9	440.0	A,q candidate / Z open	147	61	147Pm61+	147Sm61+	147Eu61+			0.008	0.000160			
+M21	2.40155	52.85	817.0	497.0	A,q candidate / Z open	135	56	135Ba56+	135La56+	135Ce56+		53.087	-0.059	0.000066			
+M22	2.40506	54.35	832.0	473.0	A,q candidate / Z open	140	58	140Ce58+	140Pr58+	140Nd58+		54.360	0.031	-0.000139			
+M23	2.40859	55.85	847.1	449.0	A,q candidate / Z open	145	60	145Nd60+	145Pm60+	145Sm60+			0.056	-0.000046			
+M24	2.40972	51.24	851.9	523.0	Unassigned							51.598					
+M25	2.40979	52.40	852.2	504.3	A,q candidate / Z open	133	55	133Cs55+	133Ba55+	133La55+		52.545	0.092	0.000108			
+M26	2.41214	57.29	862.2	425.9	A,q candidate / Z open	150	62	150Sm62+	150Eu62+	150Gd62+			-0.049	0.000323			
+M27	2.41302	53.73	866.0	482.9	A,q candidate / Z open	138	57	138La57+	138Ce57+	138Pr57+			-0.033	-0.000156			
+M28	2.41630	55.28	880.0	458.1	A,q candidate / Z open	143	59	143Pr59+	143Nd59+	143Pm59+		55.145	0.087	-0.000104			
+M29	2.41820	50.11	888.1	540.9	Unassigned												
+M30	2.41956	56.78	893.9	434.1	A,q candidate / Z open	148	61	148Pm61+	148Sm61+	148Eu61+		56.959	0.073	0.000183			
+M31	2.42125	53.16	901.1	492.0	A,q candidate / Z open	136	56	136Ba56+	136La56+	136Ce56+			-0.038	-0.000196			
+M32	2.42426	54.67	914.0	467.9	A,q candidate / Z open	141	58	141Ce58+	141Pr58+	141Nd58+		54.576	0.040	-0.000179			
+M33	2.42727	56.16	926.8	444.0	A,q candidate / Z open	146	60	146Nd60+	146Pm60+	146Sm60+		56.201	0.044	0.000074			
+M34	2.42965	57.59	937.0	421.2	A,q candidate / Z open	151	62	151Sm62+	151Eu62+	151Gd62+		57.555	-0.088	-0.000088			
+M35	2.42992	52.54	938.1	502.0	A,q candidate / Z open	134	55	134Cs55+	134Ba55+	134La55+			-0.134	-0.000096			
+M36	2.43204	54.22	947.2	475.1	A,q candidate / Z open	139	57	139La57+	139Ce57+	139Pr57+		54.008	0.229	-0.000717			
+M37	2.43525	55.54	960.9	453.9	A,q candidate / Z open	144	59	144Pr59+	144Nd59+	144Pm59+			0.005	-0.000032			
+M38	2.43784	57.08	971.9	429.2	A,q candidate / Z open	149	61	149Pm61+	149Sm61+	149Eu61+			0.040	0.000227			
+M39	2.43902	51.80	977.0	513.9	Unassigned												
+M40	2.44093	53.60	985.1	485.1	A,q candidate / Z open	137	56	137Ba56+	137La56+	137Ce56+		53.412	0.142	-0.000453			
+M41	2.44348	54.98	996.0	462.9	A,q candidate / Z open	142	58	142Ce58+	142Pr58+	142Nd58+		54.901	0.032	-0.000175			
+M42	2.44581	56.48	1006.0	438.9	A,q candidate / Z open	147	60	147Nd60+	147Pm60+	147Sm60+			0.031	0.000075			
+M43	2.44817	50.48	1016.0	535.0	Unassigned												
+M44	2.44979	59.36	1023.0	392.8	A,q candidate / Z open	157	64	157Gd64+	157Tb64+	157Dy64+			-0.281	0.000391			
+M45	2.45005	52.92	1024.1	496.0	A,q candidate / Z open	135	55	135Cs55+	135Ba55+	135La55+		52.843	-0.030	-0.000264			
+M46	2.45171	54.53	1031.2	470.1	A,q candidate / Z open	140	57	140La57+	140Ce57+	140Pr57+		54.333	0.217	-0.000602			
+M47	2.45420	55.91	1041.8	448.1	A,q candidate / Z open	145	59	145Pr59+	145Nd59+	145Pm59+			0.056	0.000058			
+M48	2.45770	58.86	1056.7	400.8	A,q candidate / Z open	155	63	155Eu63+	155Gd63+	155Tb63+			-0.125	0.000365			
+M49	2.45893	60.47	1062.0	374.9	A,q candidate / Z open	160	65	160Tb65+	160Dy65+	160Ho65+		60.425	-0.108	0.000202			
+M50	2.45941	52.30	1064.0	505.9	Z-supported candidate	133	54	133Xe54+	133Cs54+	133Ba54+	54.181	52.220	-0.130	-0.000177			
+M51	2.46082	53.97	1070.0	479.2	Z-supported candidate	138	56	138Ba56+	138La56+	138Ce56+	55.943	53.791	0.218	-0.000470			
+M52	2.46268	55.29	1078.0	457.9	A,q candidate / Z open	143	58	143Ce58+	143Pr58+	143Nd58+			0.013	-0.000161			
+M53	2.46420	56.84	1084.5	433.2	A,q candidate / Z open	148	60	148Nd60+	148Pm60+	148Sm60+			0.063	-0.000051			
+M54	2.46544	58.23	1089.8	410.9	A,q candidate / Z open	153	62	153Sm62+	153Eu62+	153Gd62+		58.394	-0.141	-0.000085			
+M55	2.46685	59.85	1095.8	385.0	A,q candidate / Z open	158	64	158Gd64+	158Tb64+	158Dy64+		59.856	-0.105	0.000165			
+M56	2.46903	51.73	1105.1	515.0	Z-supported candidate	131	53	131I53+	131Xe53+	131Cs53+	53.187		-0.158	-0.000181			
+M57	2.47020	53.29	1110.1	490.0	Z-supported candidate	136	55	136Cs55+	136Ba55+	136La55+	55.000	53.249	0.051	-0.000393			
+M58	2.47159	54.73	1116.0	466.9	A,q candidate / Z open	141	57	141La57+	141Ce57+	141Pr57+			0.030	-0.000247			
+M59	2.47292	56.22	1121.7	443.0	A,q candidate / Z open	146	59	146Pr59+	146Nd59+	146Pm59+			0.032	-0.000054			
+M60	2.47393	58.03	1126.0	414.1	Unassigned							57.853					
+M61	2.47510	59.22	1131.0	394.9	A,q candidate / Z open	156	63	156Eu63+	156Gd63+	156Tb63+		59.369	-0.108	0.000193			
+M62	2.47555	60.91	1132.9	367.9	A,q candidate / Z open	161	65	161Tb65+	161Dy65+	161Ho65+			-0.017	-0.000178			
+M63	2.47928	51.23	1148.9	523.0	A,q candidate / Z open	129	52	129Te52+	129I52+	129Xe52+			-0.101	0.000073			
+M64	2.47937	52.73	1149.2	499.0	Z-supported candidate	134	54	134Xe54+	134Cs54+	134Ba54+	54.109	52.681	0.051	-0.000865			
+M65	2.48093	54.16	1155.9	476.0	Z-supported candidate	139	56	139Ba56+	139La56+	139Ce56+	55.912	54.143	0.031	-0.000233			
+M66	2.48189	55.65	1160.0	452.2	A,q candidate / Z open	144	58	144Ce58+	144Pr58+	144Nd58+		55.551	0.045	-0.000102			
+M67	2.48260	57.34	1163.0	425.1	A,q candidate / Z open	149	60	149Nd60+	149Pm60+	149Sm60+		57.392	0.277	-0.000133			
+M68	2.48333	58.60	1166.1	404.9	A,q candidate / Z open	154	62	154Sm62+	154Eu62+	154Gd62+			-0.108	-0.000062			
+M69	2.48400	60.28	1169.0	378.0	A,q candidate / Z open	159	64	159Gd64+	159Tb64+	159Dy64+		60.317	-0.013	0.000043			
+M70	2.48443	62.01	1170.8	350.2	A,q candidate / Z open	164	66	164Dy66+	164Ho66+	164Er66+			0.082	-0.000021			
+M71	2.48943	52.29	1192.2	506.1	Z-supported candidate	132	53	132I53+	132Xe53+	132Cs53+	53.135	52.058	0.200	-0.000821			
+M72	2.49076	53.66	1197.8	484.1	Z-supported candidate	137	55	137Cs55+	137Ba55+	137La55+	54.990	53.547	0.107	-0.000077			
+M73	2.49124	55.04	1199.9	462.0	A,q candidate / Z open	142	57	142La57+	142Ce57+	142Pr57+			-0.008	-0.000101			
+M74	2.49188	56.73	1202.7	434.8	A,q candidate / Z open	147	59	147Pr59+	147Nd59+	147Pm59+			0.248	0.000107			
+M75	2.49221	58.05	1204.1	413.8	A,q candidate / Z open	152	61	152Pm61+	152Sm61+	152Eu61+		57.880	-0.049	0.000068			
+M76	2.49223	61.35	1204.1	360.9	A,q candidate / Z open	162	65	162Tb65+	162Dy65+	162Ho65+			0.069	-0.000473			
+M77	2.49245	59.66	1205.0	388.0	A,q candidate / Z open	157	63	157Eu63+	157Gd63+	157Tb63+		59.640	-0.016	-0.000011			
+M78	2.49996	53.10	1237.2	493.1	135Xe cut	135	54	135Xe54+			54.016	53.006	0.116	-0.000895			
+M79	2.50037	51.55	1238.9	517.9	A,q candidate / Z open	130	52	130Te52+	130I52+	130Xe52+			-0.099	-0.000295			
+M80	2.50084	54.48	1240.9	471.0	A,q candidate / Z open	140	56	140Ba56+	140La56+	140Ce56+			0.000	-0.000171			
+M81	2.50107	60.71	1241.8	371.1	A,q candidate / Z open	160	64	160Gd64+	160Tb64+	160Dy64+		60.750	0.056	-0.000142			
+M82	2.50110	55.98	1242.0	446.9	A,q candidate / Z open	145	58	145Ce58+	145Pr58+	145Nd58+		55.930	0.024	-0.000028			
+M83	2.50128	57.48	1242.8	422.9	A,q candidate / Z open	150	60	150Nd60+	150Pm60+	150Sm60+			-0.010	0.000084			
+M84	2.50129	59.03	1242.8	398.1	A,q candidate / Z open	155	62	155Sm62+	155Eu62+	155Gd62+		59.017	-0.033	0.000067			
+M85	2.50978	60.09	1279.1	381.1	A,q candidate / Z open	158	63	158Eu63+	158Gd63+	158Tb63+		59.965	0.056	-0.000198			
+M86	2.51042	58.41	1281.8	408.0	A,q candidate / Z open	153	61	153Pm61+	153Sm61+	153Eu61+		58.286	-0.052	0.000140			
+M87	2.51048	57.16	1282.0	428.1	Unassigned							57.149					
+M88	2.51071	53.97	1283.0	479.1	Z-supported candidate	138	55	138Cs55+	138Ba55+	138La55+	54.896	53.872	0.081	-0.000338			
+M89	2.51071	55.35	1283.0	457.1	Z-supported candidate	143	57	143La57+	143Ce57+	143Pr57+	56.824	55.199	-0.053	-0.000096			
+M90	2.51091	52.54	1283.9	502.0	Z-supported candidate	133	53	133I53+	133Xe53+	133Cs53+	53.104	52.410	0.085	-0.000356			
+M91	2.51097	51.17	1284.2	523.9	A,q candidate / Z open	128	51	128Sb51+	128Te51+	128I51+		50.948	0.133	-0.000505			
+M92	2.51891	59.46	1318.0	391.2	A,q candidate / Z open	156	62	156Sm62+	156Eu62+	156Gd62+		59.477	0.040	-0.000130			
+M93	2.51979	57.80	1321.8	417.8	A,q candidate / Z open	151	60	151Nd60+	151Pm60+	151Sm60+		57.826	-0.068	0.000150			
+M94	2.52010	56.47	1323.1	439.1	A,q candidate / Z open	146	58	146Ce58+	146Pr58+	146Nd58+			0.206	-0.000137			
+M95	2.52054	54.73	1325.0	466.9	A,q candidate / Z open	141	56	141Ba56+	141La56+	141Ce56+		54.766	-0.118	-0.000299			
+M96	2.52102	53.41	1327.0	488.0	136Xe gamma / position matched	136	54	136Xe54+			53.978	53.249	0.075	-0.000431			
+M97	2.52149	52.05	1329.0	510.0	A,q candidate / Z open	131	52	131Te52+	131I52+	131Xe52+			0.150	-0.000589			
+M98	2.52735	60.52	1354.0	374.2	A,q candidate / Z open	159	63	159Eu63+	159Gd63+	159Tb63+		60.479	0.110	-0.000141			
+M99	2.52847	58.78	1358.8	402.0	A,q candidate / Z open	154	61	154Pm61+	154Sm61+	154Eu61+		58.773	-0.049	0.000085			
+M100	2.52940	57.17	1362.8	427.9	A,q candidate / Z open	149	59	149Pr59+	149Nd59+	149Pm59+		57.176	-0.117	0.000090			
+M101	2.53008	55.92	1365.7	447.9	A,q candidate / Z open	144	57	144La57+	144Ce57+	144Pr57+		56.174	0.240	-0.000172			
+M102	2.53106	54.29	1369.9	474.0	Z-supported candidate	139	55	139Cs55+	139Ba55+	139La55+	54.855		0.037	-0.000173			
+M103	2.53178	52.92	1373.0	496.0	A,q candidate / Z open	134	53	134I53+	134Xe53+	134Cs53+			0.143	-0.000468			
+M104	2.53273	51.54	1377.0	518.1	A,q candidate / Z open	129	51	129Sb51+	129Te51+	129I51+		51.327	0.187	-0.000586			
+M105	2.53571	61.54	1389.7	357.8	A,q candidate / Z open	162	64	162Gd64+	162Tb64+	162Dy64+			0.103	0.000064			
+M106	2.53674	59.85	1394.2	384.8	A,q candidate / Z open	157	62	157Sm62+	157Eu62+	157Gd62+		60.019	0.054	-0.000084			
+M107	2.53809	58.17	1399.9	411.9	A,q candidate / Z open	152	60	152Nd60+	152Pm60+	152Sm60+		58.259	-0.071	0.000044			
+M108	2.53926	56.60	1404.9	437.0	A,q candidate / Z open	147	58	147Ce58+	147Pr58+	147Nd58+			-0.101	-0.000059			
+M109	2.54036	55.24	1409.6	458.7	A,q candidate / Z open	142	56	142Ba56+	142La56+	142Ce56+		55.524	0.097	-0.000270			
+M110	2.54162	53.79	1415.0	482.1	Z-supported candidate	137	54	137Xe54+	137Cs54+	137Ba54+	53.891		0.112	-0.000387			
+M111	2.54301	52.43	1420.9	503.9	A,q candidate / Z open	132	52	132Te52+	132I52+	132Xe52+		52.762	0.206	-0.000456			
+M112	2.54651	59.22	1435.8	394.9	A,q candidate / Z open	155	61	155Pm61+	155Sm61+	155Eu61+		59.261	0.023	0.000037			
+M113	2.54815	57.60	1442.8	421.0	A,q candidate / Z open	150	59	150Pr59+	150Nd59+	150Pm59+		57.663	-0.045	0.000109			
+M114	2.54957	56.10	1448.9	444.9	Z-supported candidate	145	57	145La57+	145Ce57+	145Pr57+	56.772	55.876	0.006	-0.000104			
+M115	2.55125	54.72	1456.1	467.1	A,q candidate / Z open	140	55	140Cs55+	140Ba55+	140La55+		54.495	0.139	-0.000140			
+M116	2.55286	53.24	1463.0	490.9	A,q candidate / Z open	135	53	135I53+	135Xe53+	135Cs53+		52.979	0.104	-0.000339			
+M117	2.55449	60.28	1469.9	377.9	A,q candidate / Z open	158	62	158Sm62+	158Eu62+	158Gd62+			0.096	-0.000104			
+M118	2.55658	58.60	1478.8	404.9	A,q candidate / Z open	153	60	153Nd60+	153Pm60+	153Sm60+		58.530	-0.004	0.000144			
+M119	2.55849	57.03	1487.0	430.1	A,q candidate / Z open	148	58	148Ce58+	148Pr58+	148Nd58+		56.932	-0.026	0.000119			
+M120	2.56015	55.73	1494.1	451.0	A,q candidate / Z open	143	56	143Ba56+	143La56+	143Ce56+		55.876	0.255	-0.000245			
+M121	2.56248	54.09	1504.0	477.2	A,q candidate / Z open	138	54	138Xe54+	138Cs54+	138Ba54+		53.872	0.033	-0.000062			
+M122	2.56458	59.67	1513.0	387.8	A,q candidate / Z open	156	61	156Pm61+	156Sm61+	156Eu61+		59.667	0.090	0.000049			
+M123	2.56691	57.97	1522.9	415.0	A,q candidate / Z open	151	59	151Pr59+	151Nd59+	151Pm59+		57.988	-0.054	0.000169			
+M124	2.56902	56.36	1532.0	440.9	A,q candidate / Z open	146	57	146La57+	146Ce57+	146Pr57+		56.363	-0.149	-0.000039			
+M125	2.57487	59.04	1556.9	397.9	A,q candidate / Z open	154	60	154Nd60+	154Pm60+	154Sm60+		58.990	0.048	0.000070			
+M126	2.57681	57.41	1565.2	424.1	A,q candidate / Z open	149	58	149Ce58+	149Pr58+	149Nd58+		57.392	-0.016	-0.000584			
+M127	2.58021	55.85	1579.7	448.9	A,q candidate / Z open	144	56	144Ba56+	144La56+	144Ce56+		55.795	-0.074	0.000072			
+M128	2.58267	60.15	1590.2	380.1	A,q candidate / Z open	157	61	157Pm61+	157Sm61+	157Eu61+			0.169	0.000100			
+M129	2.58288	54.60	1591.1	469.1	A,q candidate / Z open	139	54	139Xe54+	139Cs54+	139Ba54+			0.226	-0.000164			
+M130	2.58562	58.41	1602.8	407.9	A,q candidate / Z open	152	59	152Pr59+	152Nd59+	152Pm59+		58.394	0.005	0.000196			
+M131	2.58802	56.79	1613.0	434.0	A,q candidate / Z open	147	57	147La57+	147Ce57+	147Pr57+		56.770	-0.080	-0.000409			
+M132	2.59148	55.48	1627.8	454.9	A,q candidate / Z open	142	55	142Cs55+	142Ba55+	142La55+		55.605	0.173	-0.000132			
+M133	2.59624	57.84	1648.1	417.1	A,q candidate / Z open	150	58	150Ce58+	150Pr58+	150Nd58+		57.880	0.024	-0.000159			
+M134	2.59996	56.23	1664.0	442.8	A,q candidate / Z open	145	56	145Ba56+	145La56+	145Ce56+		56.147	-0.076	0.000118			
+M135	2.60347	54.86	1679.0	464.9	A,q candidate / Z open	140	54	140Xe54+	140Cs54+	140Ba54+		54.657	0.073	-0.000038			
+M136	2.60420	58.84	1682.1	401.0	A,q candidate / Z open	153	59	153Pr59+	153Nd59+	153Pm59+		58.855	0.038	0.000132			
+M137	2.60769	57.22	1697.0	427.1	A,q candidate / Z open	148	57	148La57+	148Ce57+	148Pr57+		57.176	-0.038	-0.000068			
+M138	2.61167	55.67	1714.0	451.8	A,q candidate / Z open	143	55	143Cs55+	143Ba55+	143La55+		55.605	-0.079	-0.000013			
+M139	2.61543	58.28	1730.0	410.1	A,q candidate / Z open	151	58	151Ce58+	151Pr58+	151Nd58+			0.057	0.000053			
+M140	2.61563	54.61	1730.9	468.9	Unassigned												
+M141	2.61962	56.66	1748.0	436.0	A,q candidate / Z open	146	56	146Ba56+	146La56+	146Ce56+		56.688	-0.034	0.000096			
+M142	2.62409	55.18	1767.0	459.8	A,q candidate / Z open	141	54	141Xe54+	141Cs54+	141Ba54+			-0.021	0.000135			
+M143	2.62731	57.61	1780.8	420.8	A,q candidate / Z open	149	57	149La57+	149Ce57+	149Pr57+			-0.061	0.000239			
+M144	2.63183	56.11	1800.1	444.8	A,q candidate / Z open	144	55	144Cs55+	144Ba55+	144La55+		56.038	-0.029	0.000114			
+M145	2.63671	54.78	1820.9	466.1	A,q candidate / Z open	139	53	139I53+	139Xe53+	139Cs53+			0.170	0.000023			
+M146	2.63931	57.09	1832.0	429.1	A,q candidate / Z open	147	56	147Ba56+	147La56+	147Ce56+			-0.007	0.000127			
+M147	2.64449	55.48	1854.1	455.0	A,q candidate / Z open	142	54	142Xe54+	142Cs54+	142Ba54+		55.551	-0.139	0.000128			
+M148	2.64942	54.47	1875.2	471.1	Unassigned												
+M149	2.65761	54.92	1910.1	464.0	Unassigned												

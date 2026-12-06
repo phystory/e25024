@@ -1,0 +1,33 @@
+<section id="ame-tools" class="ame-tools" aria-labelledby="ame-heading">
+  <div class="ame-bar">
+    <h2 id="ame-heading">AME2026 mass lines</h2>
+    <label>Show <select id="ame-mode">
+      <option value="off">Off</option><option value="limit">Measured-mass limit</option>
+      <option value="isobar">Constant A (isobar)</option><option value="both" selected>Both lines</option>
+    </select></label>
+    <label id="ame-a-wrap">Mass number A <input id="ame-a" type="number" min="1" step="1" value="135"></label>
+    <label>Ion <select id="ame-ion"><option value="0">Fully stripped (q = Z)</option>
+      <option value="1">H-like (q = Z − 1)</option><option value="2">He-like (q = Z − 2)</option>
+      <option value="all">All three states</option></select></label>
+    <label>A/q coordinates <select id="ame-scale"><option value="nominal">Nominal A/q</option>
+      <option value="xe">Xe-calibrated central band</option></select></label>
+    <button type="button" id="ame-fit" hidden>Fit lines to view</button>
+  </div>
+  <div id="ame-key"></div><div id="ame-message" role="status"></div>
+  <details id="ame-inspector"><summary>Inspect AME masses and plotted positions</summary>
+    <div class="ame-bar">
+      <label>In view <select id="ame-point" aria-label="AME point in view"></select></label>
+      <form id="ame-lookup"><label>Isotope <input id="ame-atom" type="search" placeholder="135Xe or Xe-135" autocomplete="off"></label>
+        <button type="submit">Look up</button></form>
+    </div>
+    <p id="ame-readout" aria-live="polite"></p>
+    <p class="ame-method">Each step lies halfway between the last experimentally based ground-state mass for an element and the next mass number. Steps change between integer Z rows and break at resolved Z peak cores. Some isotopes inside the limit have estimated masses. Diamonds mark isobar positions. The Xe option uses the central-band horizontal fit within its calibrated range.</p>
+    <p class="ame-source"><a id="ame-source" target="_blank" rel="noopener">AME2026 atomic-mass table</a> · <a href="https://doi.org/10.1088/1674-1137/aebceb" target="_blank" rel="noopener">Mass tables paper</a></p>
+  </details>
+  <details id="ame-peaks"><summary>Count peaks beyond the measured-mass limit</summary>
+    <p class="ame-method">Each case uses the same resolved peak positions in view. A position enters the count when the selected spectrum contains counts in its core window (±0.0016 A/q and ±0.25 calibrated Z). The three charge hypotheses can select the same peak.</p>
+    <table class="ame-counts"><thead><tr><th>Ion</th><th>Right of limit</th><th>Near limit</th><th>Left of limit</th><th>Outside coverage</th></tr></thead><tbody id="ame-counts"></tbody></table>
+    <div class="ame-bar"><label>Right-side peak <select id="ame-peak-pick"></select></label><button type="button" id="ame-open-peak">Inspect peak</button></div>
+    <p id="ame-peak-count"></p>
+  </details>
+</section>

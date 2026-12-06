@@ -1,0 +1,234 @@
+e25024  |  LaBr delayed-gamma search list  |  5 December 2026
+
+Runs 35–47: the shift team reported delayed energy structure in S800 blob 2, one of five
+gamma-selected low-Z blobs examined. Its raw TOF.OBJCORR3 and IC.SUM center was (-101.3, 1914).
+The corrected gain for this run was approximately 0.394 keV/channel. The observed features were
+near channels 930 and 500. The shift team attributed these to the 381.4- and 197.3-keV transitions
+of 136Xe, respectively. All additional proposals below are searches. [E1]
+
+Channel estimates use E_gamma/0.394 with a zero intercept and are rounded to the nearest five
+channels. They locate search regions. Use a measured centroid and width to set the final gate.
+Check the available ADC range for the highest-energy lines.
+
+The 4- and 8-us columns give the ideal fraction of stopped isomers that decay between implantation
+and the end of the stated window, 1 - 2^(-T/T1/2). The actual TAC scale, prompt position and live
+delayed interval were unconfirmed in the thread. Flight losses, feeding, internal conversion,
+energy threshold, branching, efficiency and backgrounds also affect the detectable yield.
+
+Gate positions are displayed (PID.AoQ, PID.Q) density modes copied from
+aris_pid_v2_assignments_en.txt. The shift report and the map use different coordinate systems.
+Independent Z support applies to a proposed ion identity. In the conditional section, a compatible
+A and q allow multiple elemental assignments. In the upper band, Z65 and Z66 denote broad
+elemental search regions with unresolved mass and charge state.
+
+Shift reference
+---------------
+
+M96  136Xe  6+  |  display (2.52102, 53.41)
+    T1/2 ~ 2.95 us    Decays within 4 us: 60.9%    Within 8 us: 84.7%
+    Gamma energies (keV)   197.3 / 381.4 / 1313
+    Approx. ADC channels   500 / 970 / 3330
+    The team assigned the groups near channels 500 and 930 to 197 and 381 keV. The 1313-keV line
+    is a further check. The M96 association to raw S800 blob 2 comes from the cross-plot match.
+    [E1, Xe136]
+
+Mapped gates with independent Z support
+---------------------------------------
+
+M51  138Ba  6+  |  display (2.46082, 53.97)
+    T1/2 ~ 0.85 us    Decays within 4 us: 96.2%    Within 8 us: 99.9%
+    Gamma energies (keV)   462.8 / 191.95 / 1435.8
+    Approx. ADC channels   1175 / 485 / 3645
+    Use 463 keV to distinguish this cascade from the nearby 197-keV Xe line. The LaBr crystal also
+    emits 1435.8-keV radiation from intrinsic 138La decay. [Ba138, BG]
+
+M64  134Xe  10+  |  display (2.47937, 52.73)
+    T1/2 ~ 5 us    Decays within 4 us: 42.6%    Within 8 us: 67.0%
+    Gamma energies (keV)   405.5 / 847 / 860.6 / 884.1
+    Approx. ADC channels   1030 / 2150 / 2185 / 2245
+    The 847-884-keV lines may blend at LaBr resolution. Look for the 405-keV line and a common
+    delayed component. [Xe134]
+
+M90  133I  23/2+  |  display (2.51091, 52.54)
+    T1/2 ~ 0.478 us    Decays within 4 us: 99.7%    Within 8 us: >99.9%
+    Gamma energies (keV)   874 / 647 / 912 / 353 / 1168
+    Approx. ADC channels   2220 / 1640 / 2315 / 895 / 2965
+    The 874-, 647-, and 912-keV lines were seen in delayed singles in the published
+    fragmentation-product gate. The rounded energies follow that measurement. [I]
+
+M71  132I  (11+)  |  display (2.48943, 52.29)
+    T1/2 ~ 0.342 us    Decays within 4 us: >99.9%    Within 8 us: >99.9%
+    Gamma energies (keV)   762.2
+    Approx. ADC channels   1935
+    Two successive transitions have essentially the same energy. A single LaBr feature is expected
+    near 762 keV. Inspect its time distribution in the M71 gate. [I]
+
+M56  131I  19/2-  |  display (2.46903, 51.73)
+    T1/2 ~ 24.6 us    Decays within 4 us: 10.7%    Within 8 us: 20.2%
+    Gamma energies (keV)   122.1 / 330.9 / 773.1 / 781.6
+    Approx. ADC channels   310 / 840 / 1960 / 1985
+    The published half-life fit combined the 122- and 331-keV gates. Only a fraction of decays
+    fits either proposed time window. [I]
+
+M57  136Cs  140.3-keV level  |  display (2.47020, 53.29)
+    T1/2 ~ 0.062 us    Decays within 4 us: >99.9%    Within 8 us: >99.9%
+    Gamma energies (keV)   66.6 / 105
+    Approx. ADC channels   170 / 265
+    Approximate half-life from a measured mean lifetime near 90 ns. The 105-keV line has both
+    prompt and delayed feeding. Low threshold and flight survival matter. [Cs136]
+
+M57  136Cs  73.7-keV level  |  display (2.47020, 53.29)
+    T1/2 ~ 0.109 us    Decays within 4 us: >99.9%    Within 8 us: >99.9%
+    Gamma energies (keV)   73.7
+    Approx. ADC channels   185
+    Half-life from measured mean lifetime 157 ns. A fraction of this level is fed by the 140.3-keV
+    state. [Cs136]
+
+Additional mapped gates with conditional fully stripped assignments
+-------------------------------------------------------------------
+
+M22  140Ce  6+  |  display (2.40506, 54.35)
+    T1/2 ~ 7.3 us    Decays within 4 us: 31.6%    Within 8 us: 53.2%
+    Gamma energies (keV)   487 / 1596.2
+    Approx. ADC channels   1235 / 4050
+    These two lines follow the strongly converted 24.6-keV transition. The 487-keV line is a
+    practical first gate. [Ce140]
+
+M79  130Te  10+  |  display (2.50037, 51.55)
+    T1/2 ~ 1.9 us    Decays within 4 us: 76.8%    Within 8 us: 94.6%
+    Gamma energies (keV)   793.5 / 839.5
+    Approx. ADC channels   2015 / 2130
+    The published ion-gamma timing measurement used the summed 794- and 840-keV gates below the
+    isomer. [Te]
+
+M111  132Te  10+  |  display (2.54301, 52.43)
+    T1/2 ~ 3.7 us    Decays within 4 us: 52.7%    Within 8 us: 77.7%
+    Gamma energies (keV)   926.2 / 775.6
+    Approx. ADC channels   2350 / 1970
+    The lines belong to alternative branches. Compare the 697.1- and 974.1-keV cascade following
+    the 926-keV branch. The 775.6-keV branch feeds a roughly 28-us isomer. [Te, LC-132te]
+
+M104  129Sb  (15/2-)  |  display (2.53273, 51.54)
+    T1/2 ~ 2.2 us    Decays within 4 us: 71.6%    Within 8 us: 92.0%
+    Gamma energies (keV)   732.5 / 1128.6 / 699.6 / 1161.4
+    Approx. ADC channels   1860 / 2865 / 1775 / 2950
+    Alternative cascade pairs are 732.5 with 1128.6, and 699.6 with 1161.4 keV. [Sb129, LC-129sb]
+
+M125  154Nd  (4-)  |  display (2.57487, 59.04)
+    T1/2 ~ 3 us    Decays within 4 us: 60.3%    Within 8 us: 84.3%
+    Gamma energies (keV)   169.8 / 895 / 162.4
+    Approx. ADC channels   430 / 2270 / 410
+    These three lines form one path below the approximately 1298-keV isomer. Published half-lives
+    are close to 3 us. [Nd154, LC-154nd]
+
+M27  138La  (7-)  |  display (2.41302, 53.73)
+    T1/2 ~ 2 us    Decays within 4 us: 75.0%    Within 8 us: 93.8%
+    Gamma energies (keV)   738.8
+    Approx. ADC channels   1875
+    Search for a delayed 739-keV line in the ion gate. Intrinsic 138La in the detector also
+    produces radiation near 789 and 1436 keV. [LC-138la, BG]
+
+M84  155Sm  (11/2-)  |  display (2.50129, 59.03)
+    T1/2 ~ 1 us    Decays within 4 us: 93.8%    Within 8 us: 99.6%
+    Gamma energies (keV)   385.6 / 76.1
+    Approx. ADC channels   980 / 195
+    Check the M84 gate and the lower-energy companion if the detector threshold permits. The
+    386-keV line is close to the Xe reference energy. [LC-155sm]
+
+M34  151Sm  (11/2)-  |  display (2.42965, 57.59)
+    T1/2 ~ 1.4 us    Decays within 4 us: 86.2%    Within 8 us: 98.1%
+    Gamma energies (keV)   169.6 / 195.3
+    Approx. ADC channels   430 / 495
+    These are competing branches. The 195-keV region overlaps the Xe reference in an ungated
+    spectrum. [LC-151sm]
+
+Upper-band Tb and Dy hypotheses
+-------------------------------
+
+H13  168Dy  K = (4-)  |  display (2.58309, 66.28)
+    T1/2 ~ 0.57 us    Decays within 4 us: 99.2%    Within 8 us: >99.9%
+    Gamma energies (keV)   236.4 / 914.8 / 173.2 / 347.8
+    Approx. ADC channels   600 / 2320 / 440 / 885
+    H13 is a nominal 168Dy65+ hypothesis only. An extrapolation of the Xe scale gives A=167 at the
+    same q. The 236- and 915-keV lines are the best pair to test. [Dy168-169]
+
+Z65  164Tb  (7-)  |  Z = 65 search
+    T1/2 ~ 0.159 us    Decays within 4 us: >99.9%    Within 8 us: >99.9%
+    Gamma energies (keV)   110.4 / 172.9
+    Approx. ADC channels   280 / 440
+    A measured two-gamma coincidence. Compare the early delayed component with the prompt
+    response. [Tb164]
+
+Z65  165Tb  (7/2-)  |  Z = 65 search
+    T1/2 ~ 0.81 us    Decays within 4 us: 96.7%    Within 8 us: 99.9%
+    Gamma energies (keV)   152 / 76
+    Approx. ADC channels   385 / 195
+    The published spectrum has a 152-keV branch and a competing cascade around 76 keV. Use
+    charge-state slices to distinguish 167Tb. [Tb165-167]
+
+Z65  166Tb  119-keV tag  |  Z = 65 search
+    T1/2 ~ 4.3 us    Decays within 4 us: 47.5%    Within 8 us: 72.5%
+    Gamma energies (keV)   118.8
+    Approx. ADC channels   300
+    Energy and half-life from the RIKEN-CNS experiment report. Use the time slope and a local PID
+    comparison for this single-line test. [Tb166-168]
+
+Z65  167Tb  (7/2-)  |  Z = 65 search
+    T1/2 ~ 2.1 us    Decays within 4 us: 73.3%    Within 8 us: 92.9%
+    Gamma energies (keV)   147 / 73 / 53
+    Approx. ADC channels   375 / 185 / 135
+    The 147-keV branch competes with the 73-keV doublet. It lies only about 5 keV from the
+    corresponding 165Tb line. [Tb165-167]
+
+Z65  168Tb  114-keV tag  |  Z = 65 search
+    T1/2 ~ 0.62 us    Decays within 4 us: 98.9%    Within 8 us: >99.9%
+    Gamma energies (keV)   113.6 / 97
+    Approx. ADC channels   290 / 245
+    The RIKEN-CNS report fitted the 114-keV line. Check the 97-keV group in the same isotope gate.
+    [Tb166-168]
+
+Z66  169Dy  166-keV isomer  |  Z = 66 search
+    T1/2 ~ 1.26 us    Decays within 4 us: 88.9%    Within 8 us: 98.8%
+    Gamma energies (keV)   166.1
+    Approx. ADC channels   420
+    Single-line signature. The neighboring 170Dy cascade also contains 165.8 keV. Check
+    isotope-gate localization and the higher-energy lines of 170Dy. [Dy168-169]
+
+Z66  170Dy  K = 6+  |  Z = 66 search
+    T1/2 ~ 0.99 us    Decays within 4 us: 93.9%    Within 8 us: 99.6%
+    Gamma energies (keV)   496.6 / 386.3 / 165.8 / 909.8
+    Approx. ADC channels   1260 / 980 / 420 / 2310
+    The 496.6- and 386.3-keV transitions are alternative primary branches. The 909.8-keV line lies
+    on the 496.6-keV branch. [Dy170]
+
+Reference gate M78
+------------------
+The 135Xe54+ PID reference has an integrated centroid (2.50086, 53.03323). Its 526.6-keV 11/2-
+isomer has a 15.29-minute half-life. Its calculated decay fraction within 8 us is about 6 in a
+billion, so M78 serves as a PID reference for this analysis. ENSDF,
+https://www.nndc.bnl.gov/ensnds/135/Xe/adopted.pdf
+
+Sources
+-------
+[E1] e25024 Shift Summary, forwarded thread with the Dec 4 calibration correction and later confirmation.
+[Xe136] ENSDF, 136Xe adopted levels and gamma rays. https://www.nndc.bnl.gov/ensnds/136/Xe/adopted.pdf
+[Ba138] ENSDF, 138Ba adopted levels and gamma rays. https://www.nndc.bnl.gov/ensnds/138/Ba/adopted.pdf
+[Xe134] Vogt et al., High-spin structure of 134Xe, Fig. 7. https://doi.org/10.1103/PhysRevC.93.054325
+[I] Banik et al., High-spin states above the isomers in neutron-rich iodine nuclei near N=82, Figs. 6, 9, 12. https://doi.org/10.1103/PhysRevC.102.044329
+[Cs136] Haselschwardt et al., low-lying isomeric states in 136Cs, Figs. 2 and 3. https://doi.org/10.1103/PhysRevLett.131.052502
+[Ce140] ENSDF, 140Ce adopted levels and gamma rays. https://www.nndc.bnl.gov/ensnds/140/Ce/adopted.pdf
+[Te] Kumar et al., Lifetimes and transition probabilities for low-lying yrast levels in 130,132Te. Their Tables III and IV report mean lifetimes. https://doi.org/10.1103/PhysRevC.106.034306
+[Sb129] High-precision mass and beta-decay Q-value measurement of 129Sb and its isomer. https://doi.org/10.1140/epja/s10050-026-01883-8
+[Nd154] ENSDF, 154Nd adopted levels and gamma rays. https://www.nndc.bnl.gov/ensnds/154/Nd/adopted.pdf
+[Dy168-169] First observation of isomeric states in 168Dy and 169Dy, Fig. 2 and Table 1. https://www.sciencedirect.com/science/article/pii/S0370269319307580
+[Tb164] Identification of a nanosecond isomer of 164Tb, Fig. 1. https://doi.org/10.1140/epja/s10050-026-01950-0
+[Tb165-167] Gurgi et al., Isomer spectroscopy of neutron-rich 165,167Tb. https://doi.org/10.5506/APhysPolB.48.601
+[Tb166-168] Observation of new isomers in neutron-rich Tb isotopes, CNS Annual Report 2012, Fig. 1. https://www.cns.s.u-tokyo.ac.jp/archive/annual/ann12.pdf#page=23
+[Dy170] Söderström et al., K-mixing in 170Dy, Fig. 1 and Table 1. https://openresearch-repository.anu.edu.au/bitstreams/de14de54-82f8-4510-a45d-8ca49698cb7e/download
+[BG] Intrinsic background radiation of LaBr3(Ce) detector via coincidence measurements and simulations. https://doi.org/10.1007/s41365-020-00812-8
+[LC-132te] IAEA LiveChart, evaluated 132te data. Levels https://nds.iaea.org/relnsd/v1/data?fields=levels&nuclides=132te  |  Emitted gamma rays https://nds.iaea.org/relnsd/v1/data?fields=gammas&nuclides=132te
+[LC-129sb] IAEA LiveChart, evaluated 129sb data. Levels https://nds.iaea.org/relnsd/v1/data?fields=levels&nuclides=129sb  |  Emitted gamma rays https://nds.iaea.org/relnsd/v1/data?fields=gammas&nuclides=129sb
+[LC-154nd] IAEA LiveChart, evaluated 154nd data. Levels https://nds.iaea.org/relnsd/v1/data?fields=levels&nuclides=154nd  |  Emitted gamma rays https://nds.iaea.org/relnsd/v1/data?fields=gammas&nuclides=154nd
+[LC-138la] IAEA LiveChart, evaluated 138la data. Levels https://nds.iaea.org/relnsd/v1/data?fields=levels&nuclides=138la  |  Emitted gamma rays https://nds.iaea.org/relnsd/v1/data?fields=gammas&nuclides=138la
+[LC-155sm] IAEA LiveChart, evaluated 155sm data. Levels https://nds.iaea.org/relnsd/v1/data?fields=levels&nuclides=155sm  |  Emitted gamma rays https://nds.iaea.org/relnsd/v1/data?fields=gammas&nuclides=155sm
+[LC-151sm] IAEA LiveChart, evaluated 151sm data. Levels https://nds.iaea.org/relnsd/v1/data?fields=levels&nuclides=151sm  |  Emitted gamma rays https://nds.iaea.org/relnsd/v1/data?fields=gammas&nuclides=151sm

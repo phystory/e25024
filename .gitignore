@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.venv/
+.zpid-*
+*.bundle
+.DS_Store
+Thumbs.db

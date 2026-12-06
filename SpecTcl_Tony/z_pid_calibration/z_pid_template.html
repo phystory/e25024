@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>e25024 · Z vs A/q particle identification</title>
+<style>
+:root{color-scheme:light;--ink:#152c43;--line:#ccd8e1;--muted:#415f74;--blue:#084f96;--violet:#77339a;--green:#007361}*{box-sizing:border-box}
+body{margin:0;background:#f4f7f9;color:var(--ink);font:15px/1.45 Inter,"Segoe UI",Arial,sans-serif}header,main{max-width:1660px;margin:auto;padding:18px clamp(12px,2vw,36px)}header{padding-bottom:0}h1{font-size:clamp(25px,3vw,43px);letter-spacing:-.035em;line-height:1.12;margin:3px 0 5px}h2{font-size:21px;margin:0 0 10px}h3{font-size:17px;margin:10px 0 3px}p{margin:5px 0 12px}.meta,.hint{color:var(--muted)}.eyebrow{font-weight:700;font-size:14px;color:var(--green)}
+nav{display:flex;gap:5px;flex-wrap:wrap;margin:16px 0 0;border-bottom:1px solid var(--line)}nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent}nav button.active{color:var(--blue);border-color:var(--blue)}button,select,input{font:inherit;color:var(--ink);border:1px solid #9eb2c0;background:#fff;border-radius:5px;padding:5px 8px}button{cursor:pointer}button:hover{background:#e8f1f6}button:focus-visible,input:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid #e5a633;outline-offset:2px}
+button.primary{background:#174a70;color:white;border-color:#174a70}button.primary:hover{background:#0b3758}
+.controls{display:flex;flex-wrap:wrap;align-items:end;gap:9px 16px;margin-bottom:12px}.controls label,.controls form{display:grid;gap:2px;font-weight:600;font-size:13px}.controls form span{display:flex;gap:4px}.controls form input{width:140px}.controls select,.controls input,.controls button{font-size:15px;font-weight:400}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,320px);gap:14px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:8px;padding:15px;min-width:0}.plotbox{padding:10px 10px 7px}.plotHead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.plotHead h2{margin:0 0 2px}.checks{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px}.checks label{cursor:pointer}input[type=checkbox]{accent-color:#18517f}.square{width:100%;max-width:1120px;margin:auto;aspect-ratio:1}.square canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.legend{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:13px;margin-top:5px}.sw{font-weight:bold}.ref{color:#172d42}.supp{color:#1257a0}.alt{color:#77339a}.open{color:#547078}.bar{display:inline-block;width:70px;height:9px;background:linear-gradient(90deg,#e3eff3,#70b5be,#2474a0,#112f59);vertical-align:middle}.read{min-height:20px;font:13px Consolas,monospace}.side{display:grid;gap:12px}.side .panel{padding:13px}.details{overflow-wrap:anywhere}.ion{font-size:18px;font-weight:700}.details ul{padding-left:19px;margin:4px 0 8px}.details li{margin-bottom:5px}.compact{font-size:13px}.scroll{overflow:auto;max-height:370px}.scroll table{white-space:nowrap}.metrics{font-variant-numeric:tabular-nums}table{width:100%;border-collapse:collapse;text-align:left;font-size:13px}th,td{padding:6px 8px;border-bottom:1px solid #e0e7eb}th{background:#eff4f6;position:sticky;top:0;z-index:1}a{color:var(--blue)}.pick{border:0;background:transparent;color:var(--blue);padding:0;text-align:left;text-decoration:underline;text-underline-offset:2px}.below{margin-top:14px}.match{color:#a04e08}.list{max-height:180px;overflow:auto;display:flex;gap:5px;flex-wrap:wrap}.list button{font-size:13px}.method{max-width:1100px}.method p{margin:6px 0 14px}iframe{width:100%;height:88vh;min-height:600px;border:1px solid var(--line);border-radius:6px;background:#fff}#trend{width:100%;max-width:920px;height:290px;display:block;margin-bottom:8px}.off{display:none!important}[hidden]{display:none!important}
+@media(min-width:1450px){.layout{grid-template-columns:minmax(0,1fr) 350px}}@media(max-width:850px){.layout{grid-template-columns:1fr}.panel{padding:9px}.side{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}main{padding-top:10px}th,td{padding:5px}.controls{gap:6px 9px}}
+.windowControl{border:0;margin:0 0 12px;padding:0;min-width:0}.windowControl legend{font-weight:650;font-size:14px;margin-bottom:4px;padding:0}.windowOptions{display:inline-flex;flex-wrap:wrap;gap:4px}.windowOptions label{position:relative;cursor:pointer}.windowOptions input{position:absolute;opacity:0;width:1px;height:1px}.windowOptions span{display:block;padding:5px 10px;border:1px solid #a0b4c1;border-radius:5px;background:white;font-size:14px;font-variant-numeric:tabular-nums}.windowOptions input:checked+span{background:#174a70;border-color:#174a70;color:white}.windowOptions input:focus-visible+span{outline:3px solid #e5a633;outline-offset:2px}
+__AME_STYLE__
+</style></head><body>
+<header><div class="eyebrow">e25024 / ARIS</div><h1>Z vs A/q particle identification</h1><p id="summary" class="meta"></p>
+<nav aria-label="Views"><button data-tab="map" class="active">PID map</button><button data-tab="cal">Run calibration</button><button data-tab="ref">Earlier Q map · AME &amp; LaBr</button></nav></header>
+<main>
+<section id="map"><div class="controls">
+<label>Dataset<select id="dataset"></select></label><label>Spectrum<select id="layer"><option value="zc">Calibrated Z vs A/q</option><option value="zr">Measured Z vs A/q</option><option value="q">Measured Q vs A/q</option></select></label>
+<label>Labels<select id="charge"><option value="0">Reference / fully stripped</option><option value="1">H-like candidates</option><option value="2">He-like candidates</option><option value="all">All charge hypotheses</option></select></label>
+<label>Region<select id="region"><option value="occupied">Populated region</option><option value="xe">Xe and neighbors</option><option value="central">Central band</option><option value="upper">Upper band</option><option value="tb">Tb pair</option><option value="full">Full axes</option><option value="custom" hidden>Custom view</option></select></label>
+<form id="search"><label for="ion">Find isotope or group</label><span><input id="ion" aria-label="Isotope or group" list="ions" placeholder="135Xe or M78" autocomplete="off"><button class="primary">Focus</button></span><datalist id="ions"></datalist></form>
+</div>
+<fieldset class="windowControl"><legend>Upper-band A/q matching half-width</legend><div class="row"><div class="windowOptions" id="windowOptions"></div><button id="tbView">Inspect Tb pair at ±0.0035</button></div></fieldset>
+__AME_CONTROLS__
+<div class="layout"><section class="panel plotbox"><div class="plotHead"><h2 id="plotTitle"></h2><div class="row"><button id="zoomOut" title="Zoom out" aria-label="Zoom out">−</button><button id="zoomIn" title="Zoom in" aria-label="Zoom in">+</button><button id="reset">Fit</button><button id="savePng">Save PNG</button></div></div>
+<div class="checks"><label><input id="labels" type="checkbox" checked>Isotope labels</label><label><input id="unknown" type="checkbox">Open peak IDs</label><label><input id="isomers" type="checkbox">Isomer candidates</label><label><input id="grid" type="checkbox" checked>Grid</label><label><input id="sigmaGates" type="checkbox" checked>Selected peak’s σ gates</label></div>
+<div class="square"><canvas id="plot" tabindex="0" role="img" aria-label="Interactive measured two-dimensional PID histogram with isotope labels"></canvas></div>
+<div class="legend"><span><span class="bar"></span> Counts per bin · log scale</span><b class="ref">Reference</b><b class="supp">Z-supported</b><b class="alt">Candidate</b><span class="open">Open</span><span class="alt" id="targetedKey" hidden>◇ Targeted feature</span></div>
+<div class="read" id="probe" aria-live="off"></div><div class="hint compact">Wheel to zoom at the pointer. Drag to pan. Click a peak for its assignment.</div></section>
+<aside class="side"><section class="panel"><h2>Peak assignment</h2><div id="detail" class="details">Select a peak or search for an isotope.</div><div id="matches" class="list"></div></section>
+<section class="panel"><h2>Upper-band PID</h2><p id="upperSummary" class="compact"></p><button id="upperView">Inspect upper-band peaks</button>
+<div class="compact" id="tbSummary" aria-live="polite"></div>
+<p class="compact">Standard ±0.0020 files · <a href="upper_band_pid.txt">Peaks and residuals</a><span id="upperImageLink"> · <a href="upper_band_pid.png">Labeled figure</a></span></p></section>
+<section class="panel"><h2>Dataset</h2><div id="stats" class="compact metrics"></div></section>
+<section class="panel"><h2>Label evidence</h2><p class="compact">Dark labels identify the two Xe references. Blue labels carry an earlier Z-supported assignment and a matching peak here. Purple labels are compatible hypotheses. Click a peak to see competing assignments.</p><p class="compact">The Q and Z histograms are separate projections. Matching at a shared A/q does not identify the two coordinates in coincidence.</p></section></aside></div>
+<section class="panel below"><h2>Measured Z peaks</h2><div class="row"><label>Filter <input id="filter" placeholder="Isotope, group or open"></label><label>Calibrated Z counts <select id="countKind"><option value="0">Gross ellipse integral</option><option value="3">Exclusive integral</option></select></label><span class="hint compact" id="rowCount"></span></div>
+<p class="compact"><a href="blob_sigma_integrals.txt">Merged integrals and gate widths</a> · <a href="blob_sigma_by_run.txt">Run-by-run integrals</a></p>
+<div class="scroll"><table><thead><tr><th>Peak</th><th>A/q</th><th>Calibrated Z</th><th>Isotope matches</th><th>Evidence</th><th>1σ</th><th>2σ</th><th>3σ</th></tr></thead><tbody id="peakRows"></tbody></table></div></section>
+</section>
+<section id="cal" hidden><div class="panel"><h2>Run-by-run Z calibration</h2><p id="calSummary"></p><canvas id="trend" aria-label="Run-by-run 135Xe centroid before and after calibration"></canvas>
+<div class="scroll"><table><thead><tr><th>Run</th><th>Status</th><th>Z counts</th><th>Gain</th><th>¹³⁵Xe raw</th><th>¹³⁵Xe corrected</th><th>¹³⁶Xe raw</th><th>¹³⁶Xe corrected</th><th>Upper residual, gain</th><th>Upper residual, offset</th></tr></thead><tbody id="calRows"></tbody></table></div>
+<div class="below row"><a href="run_z_calibration.txt">Calibration coefficients and checks</a> · <a href="z_peak_assignments.txt">Standard peak assignments (±0.0020)</a> · <a href="merged_zcal_pid.spc">Merged SpecTcl spectrum</a></div></div>
+<section class="panel below method"><h2>Calibration and assignment method</h2><div id="methodBody"></div></section></section>
+<section id="ref" hidden><p class="hint">Earlier Q–A/q reference dataset. This view retains its original AME limits, isobars, charge options and LaBr search tools. The PID map tab uses this run selection.</p><div id="frameHost"></div></section>
+</main><script type="application/json" id="data">__ZPID_PAYLOAD__</script>
+<script>
+__AME_SCRIPT__
+</script><script>
+'use strict';
+const db=JSON.parse(document.getElementById('data').textContent), el=id=>document.getElementById(id);
+const fmt=(v,n=3)=>v==null?'—':Number(v).toFixed(n), comma=v=>Number(v||0).toLocaleString('en-US');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const specMap=new Map(db.datasets.map(d=>[d.key,d]));
+const byId=rows=>new Map(rows.map(r=>[r.id,r]));
+const profiles=db.upperWindows.choices, tbTargets=db.upperWindows.targets, standardWindow=db.upper.aqTol.toFixed(4);
+let windowKey=standardWindow, activePeaks=db.peaks, activeGroups=db.qgroups, peakMap=byId(activePeaks), qMap=byId(activeGroups);
+const peakIndex=new Map(db.peaks.map((p,i)=>[p.id,i]));
+const superNum=s=>String(s).replace(/[0-9+]/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(c)]||'⁺');
+const iso=s=>String(s).replace(/^(\d+)([A-Za-z]+)(\d+\+)?$/,(_,a,e,c)=>superNum(a)+e+(c?superNum(c):''));
+const atom=s=>(String(s).match(/^\d+[A-Za-z]+/)||[''])[0];
+const normalize=s=>s.toLowerCase().trim().replace(/\s|[-^]/g,'').replace(/^([a-z]+)([0-9]+)$/,'$2$1');
+const rankText={reference:'Reference',supported:'Z-supported candidate',candidate:'A,q candidate',alternative:'Charge-state alternative',nominal:'Nominal hypothesis',upper:'Upper-band nominal candidate'};
+const priorText={cut:'¹³⁵Xe cut reference',gamma:'¹³⁶Xe delayed-gamma reference; cross-plot association',zmatch:'Earlier Z-supported candidate',lattice:'Prior A,q lattice candidate',zslice:'Earlier Z slice',open:'Open',upper:'Nominal A/q and calibrated Z; Q-group evidence is a separate projection.'};
+const colors={reference:'#122739',supported:'#07569a',candidate:'#743390',alternative:'#743390',nominal:'#985127',upper:'#583586',open:'#527077'};
+const distinct=a=>[...new Set(a)];
+function option(node,value,text){const o=document.createElement('option');o.value=value;o.textContent=text;node.appendChild(o);}
+for(const d of db.datasets) option(el('dataset'),d.key,d.label);
+function fillNames(){
+ const names=distinct(activeGroups.flatMap(r=>r.priorIons.map(atom)).concat(activeGroups.map(r=>r.id),activePeaks.map(r=>r.id),activePeaks.flatMap(p=>p.ions.map(i=>atom(i.ion))))).sort();
+ el('ions').replaceChildren();for(const n of names)option(el('ions'),n,n);
+}
+for(const key of Object.keys(profiles)){
+ const label=document.createElement('label'),input=document.createElement('input'),span=document.createElement('span');
+ input.type='radio';input.name='aqWindow';input.value=key;input.checked=key===standardWindow;
+ span.textContent='±'+key+(key===standardWindow?' · Standard':key==='0.0035'?' · Tb test':'');
+ label.append(input,span);el('windowOptions').append(label);
+}
+const zShape=db.zEdges, plots={zc:[2.3,2.8,zShape[0],zShape[1],800,zShape[2]],zr:[2.3,2.8,45,80,800,1000],q:[2.3,2.8,20,80,800,800]};
+let ds=db.datasets[0], layer='zc', box=[], cache=null, current=null, hot=[], frame=null, plotRect, drag=null, priorTab='map';
+const canvas=el('plot'), ctx=canvas.getContext('2d'), dpr=()=>Math.min(2,window.devicePixelRatio||1);
+const ame=new AmeOverlay(db.ame,()=>{draw();if(current)peakDetails(current);}, extent=>{
+ if(!extent||layer==='q'||(layer==='zr'&&!ds.info.gain))return;
+ const gain=layer==='zr'?ds.info.gain:1;
+ box=[extent[0],extent[1],extent[2]/gain,extent[3]/gain];el('region').value='custom';draw();
+});
+ame.getPeaks=()=>{
+ if(!cache.amePeaks){
+  const gain=layer==='zr'?ds.info.gain:1;
+  cache.amePeaks=activePeaks.filter(p=>!p.targeted).map(p=>({...p,count:area(p.a,p.z/gain,.25/gain)}));
+ }
+ return cache.amePeaks;
+};
+ame.openPeak=id=>focusEntry(peakMap.get(id));
+function unpack(str,n){
+ const bytes=atob(str), a=new Uint32Array(n);let k=0,idx=-1;
+ function next(){let v=0,f=1,b;do{if(k>=bytes.length)throw Error('Truncated spectrum');b=bytes.charCodeAt(k++);v+=(b&127)*f;f*=128;}while(b>=128);return v;}
+ while(k<bytes.length){idx+=next();if(idx<0||idx>=n)throw Error('Invalid spectral bin');a[idx]=next();}return a;
+}
+const stops=[[247,251,251],[193,223,226],[103,176,187],[44,119,155],[24,74,117],[16,46,82]];
+function raster(){
+ const [,,yl,yh,nx,ny]=plots[layer], values=unpack(ds[layer]||'',nx*ny);
+ let max=0;for(const v of values)if(v>max)max=v;
+ const off=document.createElement('canvas');off.width=nx;off.height=ny;const oc=off.getContext('2d'),im=oc.createImageData(nx,ny),buf=im.data;
+ for(let row=0;row<ny;row++)for(let ix=0;ix<nx;ix++){
+   const count=values[row*nx+ix],i=4*((ny-row-1)*nx+ix);
+   if(count){const f=Math.min(stops.length-1.001,.85+(stops.length-1.86)*Math.log(count)/Math.log(Math.max(2,max)));const j=Math.floor(f),k=f-j;for(let c=0;c<3;c++)buf[i+c]=Math.round(stops[j][c]*(1-k)+stops[j+1][c]*k);}
+   else{buf[i]=255;buf[i+1]=255;buf[i+2]=255;}buf[i+3]=255;
+ }
+ oc.putImageData(im,0,0);cache={off,values,nx,ny,yl,yh,max};
+}
+function region(){
+ const s=plots[layer], isQ=layer==='q';
+ const r={full:s.slice(0,4),occupied:[2.36,2.72,isQ?46:48,isQ?72:72],central:[2.40,2.61,isQ?49:50,isQ?62:62],
+   xe:[2.448,2.557,isQ?50.3:51.5,isQ?56.7:57.9],upper:[2.535,2.705,isQ?61.5:62,isQ?71:71.5],
+   tb:[2.634,2.688,63.7/(layer==='zr'&&ds.info.gain?ds.info.gain:1),65.7/(layer==='zr'&&ds.info.gain?ds.info.gain:1)]};
+ box=(r[el('region').value]||r.occupied).slice(); draw();
+}
+function bounds(){
+ const s=plots[layer];for(const [a,b,min,max] of [[0,1,s[0],s[1]],[2,3,s[2],s[3]]]){
+  const w=Math.max((max-min)/120,Math.min(max-min,box[b]-box[a]));box[a]=Math.max(min,Math.min(max-w,box[a]));box[b]=box[a]+w;
+ }
+}
+function xPx(x){return plotRect.l+(x-box[0])/(box[1]-box[0])*plotRect.w;}
+function yPx(y){return plotRect.t+(box[3]-y)/(box[3]-box[2])*plotRect.h;}
+function coords(x,y){return [box[0]+(x-plotRect.l)/plotRect.w*(box[1]-box[0]),box[3]-(y-plotRect.t)/plotRect.h*(box[3]-box[2])];}
+function ticks(lo,hi,num){const goal=(hi-lo)/num,base=10**Math.floor(Math.log10(goal));const d=([1,2,2.5,5,10].find(t=>t*base>=goal)||10)*base;const out=[];for(let i=Math.ceil((lo-1e-10)/d)*d;i<=hi+d*1e-5;i+=d)out.push(+i.toFixed(8));return out;}
+function area(x,y,zHalf=.25){
+ if(!cache)return 0;
+ const a=plots[layer],dx=(a[1]-a[0])/cache.nx,dy=(a[3]-a[2])/cache.ny;let n=0;
+ const i0=Math.max(0,Math.ceil((x-.0016-a[0])/dx-.5)),i1=Math.min(cache.nx-1,Math.floor((x+.0016-a[0])/dx-.5));
+ const j0=Math.max(0,Math.ceil((y-zHalf-a[2])/dy-.5)),j1=Math.min(cache.ny-1,Math.floor((y+zHalf-a[2])/dy-.5));
+ for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++)n+=cache.values[j*cache.nx+i];return n;
+}
+function compatible(p){const c=el('charge').value;return p.ions.filter(k=>c==='all'||String(k.state)===c);}
+function isomerMatch(c){return (db.isomers[c.group]||[]).some(g=>g.isotope===atom(c.ion));}
+function drawSigmaGates(peak,gain){
+ const g=peak?.sigmaGate;
+ if(!g||layer==='q'||!el('sigmaGates').checked)return;
+ const dash=[[],[6,3],[2,3]],rect=plotRect;
+ ctx.save();ctx.beginPath();ctx.rect(rect.l,rect.t,rect.w,rect.h);ctx.clip();
+ for(let k=1;k<=3;k++){
+  ctx.beginPath();
+  for(let j=0;j<=96;j++){
+   const t=j*2*Math.PI/96,c=Math.cos(t),s=Math.sin(t);
+   const x=xPx(peak.a+k*g.sx*c),y=yPx((peak.z+k*g.sz*(g.rho*c+Math.sqrt(1-g.rho*g.rho)*s))/gain);
+   if(j===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+  }
+  ctx.closePath();ctx.setLineDash(dash[k-1]);
+  ctx.lineWidth=3.7;ctx.strokeStyle='rgba(255,255,255,.90)';ctx.stroke();
+  ctx.lineWidth=1.7;ctx.strokeStyle='#963a00';ctx.stroke();
+ }
+ ctx.restore();
+}
+function contentPoints(){
+ const open=el('unknown').checked, state=el('charge').value;
+ if(layer==='zr'&&!ds.info.gain)return [];
+ if(layer==='q')return activeGroups.filter(r=>r.seen).map(r=>{
+  const links=r.links.filter(k=>state==='all'||String(k.state)===state),first=links[0];
+  const rawIon=state==='0'?r.bare:'';
+  return {id:r.id,x:r.a,y:r.q,title:first?.ion||rawIon||'',more:distinct(links.map(k=>k.ion)).length,
+    rank:first?.rank||(rawIon?'candidate':'open'),iso:!!db.isomers[r.id],entry:r};
+ }).filter(p=>p.title||open||(el('isomers').checked&&p.iso)||current?.id===p.id);
+ return activePeaks.map(p=>{const items=compatible(p), first=items[0];
+   return {id:p.id,x:p.a,y:layer==='zr'?p.z/ds.info.gain:p.z,title:first?.ion||'',more:distinct(items.map(i=>i.ion)).length,
+    rank:first?.rank||'open',iso:items.some(isomerMatch),entry:p};
+ }).filter(p=>p.title||open||current?.id===p.id);
+}
+function draw(){
+ if(!box.length||el('map').hidden||!cache)return;
+ let w=Math.round(canvas.clientWidth),h=Math.round(canvas.clientHeight);if(w<20||h<20)return;
+ const d=dpr();if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);}
+ ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);
+ const l=w<470?42:56,t=14,r=w-15,b=h-48;plotRect={l,t,w:r-l,h:b-t};bounds();
+ ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);ctx.imageSmoothingEnabled=false;
+ const s=plots[layer],iw=cache.nx/(s[1]-s[0]),ih=cache.ny/(s[3]-s[2]);
+ ctx.drawImage(cache.off,(box[0]-s[0])*iw,(s[3]-box[3])*ih,(box[1]-box[0])*iw,(box[3]-box[2])*ih,l,t,r-l,b-t);
+ ctx.font=(w<470?'11':'13')+'px "Segoe UI",sans-serif';ctx.strokeStyle='#38526b';ctx.fillStyle='#243c54';ctx.lineWidth=1;
+ ctx.strokeRect(l,t,r-l,b-t);
+ for(const x of ticks(box[0],box[1],w<470?5:9)){const p=xPx(x);if(el('grid').checked){ctx.fillStyle='rgba(32,74,99,.15)';ctx.fillRect(p,t,1,b-t);}
+  ctx.fillStyle='#243c54';ctx.textAlign='center';ctx.fillText(String(+x.toFixed(4)),p,b+17);}
+ for(const y of ticks(box[2],box[3],w<470?6:10)){const p=yPx(y);if(el('grid').checked){ctx.fillStyle='rgba(32,74,99,.15)';ctx.fillRect(l,p,r-l,1);}
+  ctx.fillStyle='#243c54';ctx.textAlign='right';ctx.fillText(String(+y.toFixed(3)),l-6,p+4);}
+ ctx.font='600 15px "Segoe UI",sans-serif';ctx.fillStyle='#203950';ctx.textAlign='center';ctx.fillText('A/q  ·  PID.AoQ',(l+r)/2,h-7);
+ ctx.save();ctx.translate(16,(t+b)/2);ctx.rotate(-Math.PI/2);ctx.fillText(layer==='q'?'PID.Q':layer==='zr'?'PID.Z  ·  measured':'PID.Z  ·  calibrated',0,0);ctx.restore();
+ const priority={reference:0,supported:1,candidate:2,alternative:3,nominal:4,upper:4,open:5};
+ const gain=layer==='zr'&&ds.info.gain?ds.info.gain:1;
+ const zBox=[box[0],box[1],box[2]*gain,box[3]*gain];
+ const why=layer==='q'?'The Earlier Q map tab has the AME2026 guides in ionic charge Q.':
+   layer==='zr'&&!ds.info.gain?'Select one calibrated run to project nuclear Z onto its measured Z scale.':'';
+ ame.zBin=.035*gain;ame.refresh([zBox],[s[0],s[1],s[2]*gain,s[3]*gain],why);
+ ame.draw(ctx,[l,t,r-l,b-t],zBox);
+ if(layer==='zc'||(layer==='zr'&&ds.info.gain))drawSigmaGates(current,gain);
+ hot=contentPoints().filter(p=>p.x>=box[0]&&p.x<=box[1]&&p.y>=box[2]&&p.y<=box[3]&&area(p.x,p.y)>0)
+  .sort((a,b)=>(current?.id===b.id)-(current?.id===a.id)||Number(tbTargets[b.id]?.ion===b.title)-Number(tbTargets[a.id]?.ion===a.title)||priority[a.rank]-priority[b.rank]||(b.entry.core||0)-(a.entry.core||0));
+ el('targetedKey').hidden=!hot.some(p=>p.entry.targeted);
+ const used=[];ctx.save();ctx.beginPath();ctx.rect(l+1,t+1,r-l-2,b-t-2);ctx.clip();
+ for(const p of hot){p.px=xPx(p.x);p.py=yPx(p.y);p.label=null;
+  const sel=current?.id===p.id, marked=el('isomers').checked&&p.iso;
+  ctx.strokeStyle=sel?'#ae4b0b':marked?'#007361':colors[p.rank];ctx.lineWidth=sel?2.8:marked?2:1;
+  if(sel||marked||el('labels').checked||p.rank==='open'){
+   ctx.beginPath();
+   if(p.entry.targeted){const r=sel?9:5;ctx.moveTo(p.px,p.py-r);ctx.lineTo(p.px+r,p.py);ctx.lineTo(p.px,p.py+r);ctx.lineTo(p.px-r,p.py);ctx.closePath();}
+   else ctx.arc(p.px,p.py,sel?8:marked?6.5:3.2,0,Math.PI*2);
+   ctx.stroke();
+  }
+  if(!sel&&!el('labels').checked&&!(p.rank==='open'&&el('unknown').checked))continue;
+  const txt=p.title?iso(p.title)+(p.more>1?' +'+(p.more-1):''):p.id;
+  const fs=w<500?13:16;ctx.font=(sel?'750':'650')+' '+fs+'px "Segoe UI",sans-serif';ctx.textAlign='center';
+  const tw=ctx.measureText(txt).width+5,th=fs+3;
+  let rect;for(const [ox,oy] of [[0,-12],[0,18],[tw/2+6,-3],[-tw/2-6,-3],[0,-29],[0,34]]){
+   const x=p.px+ox,y=p.py+oy;const bb={x:x-tw/2,y:y-th+3,w:tw,h:th,cx:x,cy:y};
+   if(bb.x<l+1||bb.x+tw>r||bb.y<t||bb.y+th>b)continue;
+   if(used.some(v=>bb.x<v.x+v.w&&bb.x+tw>v.x&&bb.y<v.y+v.h&&bb.y+th>v.y))continue;
+   if(hot.some(v=>v!==p&&xPx(v.x)>bb.x-2&&xPx(v.x)<bb.x+tw+2&&yPx(v.y)>bb.y-2&&yPx(v.y)<bb.y+th+2))continue;
+   rect=bb;break;}
+  if(!rect)continue;used.push(rect);p.label=rect;ctx.lineWidth=3.4;ctx.lineJoin='round';ctx.strokeStyle='rgba(255,255,255,.96)';ctx.strokeText(txt,rect.cx,rect.cy);
+  ctx.fillStyle=sel?'#973f07':colors[p.rank];ctx.fillText(txt,rect.cx,rect.cy);
+ }
+ ctx.restore();
+}
+
+function matchesFor(term){
+ const s=normalize(term);if(!s)return [];
+ const aliases=(ion)=>[normalize(ion),normalize(atom(ion))];
+ if(layer==='q')return activeGroups.filter(q=>q.seen&&(q.id.toLowerCase()===term.trim().toLowerCase()||
+   q.priorIons.some(ion=>aliases(ion).includes(s))||q.links.some(l=>l.peak.toLowerCase()===term.trim().toLowerCase()||aliases(l.ion).includes(s))));
+ return activePeaks.filter(p=>p.id.toLowerCase()===term.trim().toLowerCase()||p.upperGroups?.some(id=>id.toLowerCase()===s)||
+   p.ions.some(i=>aliases(i.ion).includes(s)||i.group.toLowerCase()===term.trim().toLowerCase()));
+}
+function peakDetails(p){
+ if(!p){el('detail').textContent='Select a peak or search for an isotope.';return;}
+ let html='';
+ if(layer==='q'){
+  html='<h3>'+esc(p.id)+' · Q group</h3><p>A/q '+fmt(p.a,5)+' · Q '+fmt(p.q,3)+'</p><p>'+esc(priorText[p.status]||p.status)+'</p>';
+  if(p.priorIons.length)html+='<p>'+p.priorIons.map(s=>esc(iso(s))).join(' / ')+'</p>';
+  if(p.links.length){html+='<p>Calibrated Z matches</p><div class="list">'+distinct(p.links.map(l=>l.peak)).map(id=>'<button data-peak="'+esc(id)+'">'+esc(id)+'</button>').join('')+'</div>';}
+  else html+='<p>No Z-peak match passed the position and density tests.</p>';
+ }else{
+  html='<h3>'+esc(p.id)+'</h3><p>A/q <b>'+fmt(p.a,5)+'</b> · Z<sub>cal</sub> <b>'+fmt(p.z,3)+'</b></p>';
+  if(p.targeted)html+='<p class="compact"><b>Targeted right-hand Tb feature.</b> The accepted sum has '+comma(p.core)+' counts in the peak-finder core. Its density score is '+fmt(p.locatorScore,2)+' (catalog threshold 4.00).</p>';
+  const target=tbTargets[p.id];
+  if(target&&p.ions.some(i=>i.ion===target.ion))html+='<p class="compact"><b>Tb sequence test</b> · '+esc(iso(target.ion))+' passes ±'+windowKey+' in nominal A/q. The ordering follows the lighter Tb peaks of the same charge state.</p>';
+  const c=layer==='zr'&&ds.info.gain?p.z/ds.info.gain:p.z,ct=area(p.a,c);
+  html+='<p class="compact">'+comma(ct)+' counts in this dataset inside ±0.0016 A/q and ±0.25 Z around the displayed position.</p>';
+  const n=ds.sigmaCounts?.[peakIndex.get(p.id)],g=p.sigmaGate;
+  if(n&&g){
+   html+='<h3>Calibrated Z gate integrals</h3><p class="compact">'+esc(ds.label)+'</p><table class="sigma-report"><thead><tr><th>Radius</th><th>Gross</th><th>Exclusive</th></tr></thead><tbody>'+
+    [0,1,2].map(i=>'<tr><td>'+(i+1)+'σ</td><td>'+comma(n[i])+'</td><td>'+comma(n[i+3])+'</td></tr>').join('')+'</tbody></table>'+
+    '<p class="compact">The solid, dashed and dotted ellipses enclose the 1σ, 2σ and 3σ gates. For a 2-D Gaussian they contain 39.35%, 86.47% and 98.89% of the signal. Both columns include background. Exclusive counts give each shared bin to the closest peak in units of its gate width.</p>'+
+    '<p class="compact">σ(A/q) '+fmt(g.sx,6)+' · σ(Z) '+fmt(g.sz,3)+' · ρ '+fmt(g.rho,3)+'.</p>';
+   if(g.donors.length)html+='<p class="compact"><b>Neighbor-estimated resolution.</b> '+esc(g.flags.join(', '))+'. Widths from '+esc(g.donors.join(', '))+'.</p>';
+   else if(g.flags.length)html+='<p class="compact">'+esc(g.flags.join(', '))+'.</p>';
+  }
+  if(!p.ions.length)html+='<p>'+(p.upperReason?esc(p.upperReason)+'.':'Resolved density maximum. The reference catalog supplies no supported isotope match here.')+'</p>';
+  if(p.upperGroups){
+    html+='<p class="compact">Upper band · populated Q groups at the same A/q: '+(p.upperGroups.map(id=>esc(id)+' (Q '+fmt(qMap.get(id).q)+')').join(', ')||'none')+'.</p>';
+  }
+  if(p.ions.length>1)html+='<p class="compact match">Multiple compatible assignments share this measured peak.</p>';
+  for(const i of p.ions){
+   const m=ame.rowFor(i.ion);
+   html+='<p><b class="ion" style="color:'+colors[i.rank]+'">'+esc(iso(i.ion))+'</b><br>'+esc(rankText[i.rank])+
+    ' · '+esc(i.group)+'<br><span class="compact">'+esc(priorText[i.prior])+'<br>'+(i.rank==='upper'?'Measured minus nominal':'Measured minus expected')+': Δ(A/q) '+fmt(i.dx,5)+', ΔZ '+fmt(i.dz,3)+
+    (i.multiplePeaks?'<br>Another Z maximum also fits this Q group.':'')+'</span></p>';
+   html+='<p class="compact">AME2026 · '+(m?esc(ame.massText(m)):'No ground-state mass entry for this candidate.')+'</p>';
+  }
+  if(!ame.unavailable)html+='<h3>AME2026 boundary</h3><p class="compact">'+
+    (ame.scale==='xe'?'Xe-calibrated A/q':'Nominal A/q')+' · measured peak center</p>'+
+    ame.describePeak(p.a,p.z).map(s=>'<p class="compact">'+esc(s)+'</p>').join('');
+ }
+ const isoGates=layer==='q'?(db.isomers[p.id]||[]):p.ions.flatMap(i=>(db.isomers[i.group]||[]).filter(g=>g.isotope===atom(i.ion)));
+ const seen=new Set();
+ for(const g of isoGates){const key=g.isotope+g.level;if(seen.has(key))continue;seen.add(key);
+  html+='<h3>LaBr · '+esc(iso(g.isotope))+'</h3><p class="compact">'+esc(g.level)+' · half-life '+esc(g.halfLifeUs)+' µs</p><ul class="compact">';
+  for(const [energy,ch] of g.lines){const obs=g.reportedAdc?.[String(energy)];html+='<li>'+esc(energy)+' keV · predicted ADC '+esc(ch)+(obs!=null?' · reported ≈ '+esc(obs):'')+'</li>';}
+  html+='</ul><p class="compact">'+esc(g.note)+'</p>';
+ }
+ el('detail').innerHTML=html;
+ for(const b of el('detail').querySelectorAll('button[data-peak]'))b.onclick=()=>{el('layer').value='zc';changeDataset();focusEntry(peakMap.get(b.dataset.peak));};
+}
+function focusEntry(p,zoom=true){
+ if(!p)return;
+ ame.activeRow=null;ame.lookupMessage='';
+ if(layer==='zr'&&!ds.info.gain){el('layer').value='zc';changeDataset();}
+ if(layer!=='q'&&p.ions?.length&&!compatible(p).length)el('charge').value='all';
+ current=p;const x=p.a,y=layer==='q'?p.q:(layer==='zr'?p.z/ds.info.gain:p.z);
+ if(zoom){box=[x-.023,x+.023,y-2.1,y+2.1];el('region').value='custom';}
+ peakDetails(p);draw();
+}
+function search(zoom=true){
+ const term=el('ion').value.trim();el('matches').replaceChildren();ame.activeRow=null;ame.lookupMessage='';if(!term){current=null;peakDetails(null);draw();return;}
+ let rows=matchesFor(term);
+ if(!rows.length&&layer!=='q'){
+   const prior=activeGroups.find(r=>r.seen&&(r.id.toLowerCase()===term.toLowerCase()||r.priorIons.some(i=>normalize(atom(i))===normalize(term))));
+   if(prior||ame.rowFor(term)){
+    current=null;
+    if(zoom&&ame.rowFor(term))ame.lookup(term);
+    el('detail').textContent='No calibrated Z peak matched this isotope in the catalog.'+
+      (ame.activeRow?' The AME inspector gives its tabulated mass and projected position.':'');
+    if(prior){const b=document.createElement('button');b.textContent='Inspect '+prior.id+' in Q';b.onclick=()=>{el('layer').value='q';changeDataset();focusEntry(prior);};el('matches').append(b);}
+    draw();return;
+   }
+ }
+ if(!rows.length){current=null;el('detail').textContent='No matching isotope or group in this map.';draw();return;}
+ const c=normalize(term);
+ if(layer!=='q'){const matched=rows.flatMap(p=>p.ions.filter(i=>normalize(atom(i.ion))===c||normalize(i.ion)===c));
+  if(matched.length&&!matched.some(i=>el('charge').value==='all'||String(i.state)===el('charge').value))el('charge').value=matched[0].state<=2?String(matched[0].state):'all';}
+ const refRank=p=>{
+  if(p.ions?.some(i=>normalize(atom(i.ion))===c&&i.rank==='reference'))return 0;
+  const preferred=tbTargets[p.id]?.ion;
+  return preferred&&p.ions.some(i=>i.ion===preferred)&&[normalize(preferred),normalize(atom(preferred))].includes(c)?1:2;
+ };
+ rows.sort((a,b)=>refRank(a)-refRank(b)||(b.core||0)-(a.core||0));focusEntry(rows[0],zoom);
+ if(rows.length>1)for(const r of rows){const b=document.createElement('button');b.textContent=r.id;b.onclick=()=>focusEntry(r);el('matches').append(b);}
+}
+function stats(){
+ let i=ds.info;el('plotTitle').textContent=(layer==='zc'?'Calibrated Z':layer==='zr'?'Measured Z':'Measured Q')+' vs A/q';
+ let html='<b>'+esc(ds.label)+'</b><p>'+comma(i.z_counts)+' Z counts · '+comma(i.q_counts)+' Q counts</p>';
+ if(i.runs)html+='<p>Runs '+esc(i.runs.join(', '))+'</p><a href="'+esc(i.spc)+'">Download merged spectrum</a>';
+ else{html+='<p>'+esc(i.status)+(i.reason?' · '+esc(i.reason):'')+'</p>';if(i.gain)html+='<p>Z gain '+fmt(i.gain,7)+'<br>¹³⁵Xe '+fmt(i.xe135)+' → '+fmt(i.xe135_cal)+'<br>¹³⁶Xe '+fmt(i.xe136)+' → '+fmt(i.xe136_cal)+'</p><a href="spectra/run-'+String(i.n).padStart(4,'0')+'_zcal_pid.spc">Download run spectrum</a>';}
+ if(layer==='zr'&&!ds.info.gain)html+='<p class="hint">Each run has its own gain. Select one run to place labels on its raw Z scale.</p>';
+ if(ds.info.n)html+='<p class="hint">Peak IDs and hypothesis labels come from the accepted sum. The histogram shows this run.</p>';
+ html+='<p><a href="viewer.html'+(i.n?'#run='+i.n:'')+'">Calibrated run images</a></p>';
+ el('stats').innerHTML=html;
+}
+function changeDataset(){
+ const old=layer;ds=specMap.get(el('dataset').value);
+ el('layer').options[0].disabled=!ds.zc;
+ if(!ds.zc&&el('layer').value==='zc')el('layer').value='zr';
+ layer=el('layer').value;
+ if(el('region').value==='tb'&&(layer==='q'||(layer==='zr'&&!ds.info.gain)))el('region').value='upper';
+ if((old==='q')!==(layer==='q'))current=null;
+ if(layer==='zr'&&!ds.info.gain)current=null;
+ raster();stats();fillPeaks();el('matches').replaceChildren();
+ if(!box.length||old!==layer){if(el('region').value==='custom')el('region').value='occupied';region();}else draw();
+ peakDetails(current);el('probe').textContent='';
+}
+function pointer(e){const r=canvas.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];}
+function zoom(f,cx,cy){if(!plotRect)return;const [x,y]=cx==null?[(box[0]+box[1])/2,(box[2]+box[3])/2]:coords(cx,cy);
+ box=[x+(box[0]-x)*f,x+(box[1]-x)*f,y+(box[2]-y)*f,y+(box[3]-y)*f];el('region').value='custom';draw();}
+canvas.addEventListener('wheel',e=>{e.preventDefault();const [x,y]=pointer(e);zoom(Math.exp(Math.max(-1,Math.min(1,e.deltaY*.0016))),x,y);},{passive:false});
+canvas.onpointerdown=e=>{if(e.button!==0)return;const [x,y]=pointer(e);drag={x,y,start:box.slice(),moved:false};canvas.setPointerCapture(e.pointerId);};
+canvas.onpointermove=e=>{const [px,py]=pointer(e);if(!plotRect)return;
+ if(drag){const xd=px-drag.x,yd=py-drag.y;if(Math.abs(xd)+Math.abs(yd)>4)drag.moved=true;
+  if(drag.moved){const a=drag.start,dx=-xd/plotRect.w*(a[1]-a[0]),dy=yd/plotRect.h*(a[3]-a[2]);box=[a[0]+dx,a[1]+dx,a[2]+dy,a[3]+dy];el('region').value='custom';draw();}}
+ const [x,y]=coords(px,py),s=plots[layer],ix=Math.floor((x-s[0])/(s[1]-s[0])*cache.nx),iy=Math.floor((y-s[2])/(s[3]-s[2])*cache.ny);
+ if(ix>=0&&ix<cache.nx&&iy>=0&&iy<cache.ny)el('probe').textContent='A/q '+fmt(x,5)+'  ·  '+(layer==='q'?'Q ':'Z ')+fmt(y,3)+'  ·  '+comma(cache.values[iy*cache.nx+ix])+' counts in bin';
+};
+canvas.onpointerup=e=>{const d=drag;drag=null;if(!d||d.moved)return;const [px,py]=pointer(e);
+ let near=hot.find(p=>p.label&&px>=p.label.x&&px<=p.label.x+p.label.w&&py>=p.label.y&&py<=p.label.y+p.label.h);
+ if(!near)near=hot.map(p=>[Math.hypot(p.px-px,p.py-py),p]).sort((a,b)=>a[0]-b[0]).find(a=>a[0]<15)?.[1];
+ if(!near&&layer!=='q'&&(layer==='zc'||ds.info.gain)){
+  const best=activePeaks.map(p=>[Math.hypot(xPx(p.a)-px,yPx(layer==='zr'?p.z/ds.info.gain:p.z)-py),p]).sort((a,b)=>a[0]-b[0])[0];
+  if(best&&best[0]<13){el('matches').replaceChildren();focusEntry(best[1],false);return;}
+ }
+ if(near){el('matches').replaceChildren();focusEntry(near.entry,false);}
+ else if(!ame.unavailable){const [x,y]=coords(px,py),gain=layer==='zr'?ds.info.gain:1;
+   ame.pickNear(x,y*gain,10*(box[1]-box[0])/plotRect.w,10*(box[3]-box[2])*gain/plotRect.h);}
+};
+canvas.onpointercancel=()=>{drag=null;};canvas.ondblclick=()=>{el('region').value='occupied';region();};
+canvas.onkeydown=e=>{if(e.key==='+'||e.key==='=')zoom(.75);if(e.key==='-')zoom(1.33);};
+function fillPeaks(){
+ const q=el('filter').value.toLowerCase().trim(),tbody=el('peakRows');let count=0,targeted=0;let rows='';
+ const offset=Number(el('countKind').value);
+ for(const p of activePeaks){const ions=distinct(p.ions.map(i=>i.ion)),ranks=distinct(p.ions.map(i=>rankText[i.rank]));
+   if(p.targeted)ranks.unshift('Targeted feature');
+   if(q&&!(q==='tb'&&tbTargets[p.id])&&![p.id,...ions,...p.ions.map(i=>i.group),...(p.upperGroups?['upper',...p.upperGroups]:[]),...(ranks.length?ranks:['open'])].join(' ').toLowerCase().includes(q))continue;
+   const n=ds.sigmaCounts?.[peakIndex.get(p.id)];
+   rows+='<tr><td><button class="pick" data-p="'+p.id+'">'+p.id+'</button></td><td>'+fmt(p.a,5)+'</td><td>'+fmt(p.z)+'</td><td>'+esc(ions.map(iso).join(' / ')||'Open')+'</td><td>'+esc(ranks.join(' / ')||'Open')+'</td>'+
+    [0,1,2].map(i=>'<td>'+(n?comma(n[i+offset]):'—')+'</td>').join('')+'</tr>';if(p.targeted)targeted++;else count++;}
+ tbody.innerHTML=rows;el('rowCount').textContent=' '+count+' / '+db.peaks.length+' catalog peaks'+(targeted?' + 1 targeted feature':'');
+}
+el('peakRows').onclick=e=>{const p=e.target.closest('[data-p]');if(!p)return;if(!ds.zc){el('dataset').value='sum';}el('layer').value='zc';changeDataset();focusEntry(peakMap.get(p.dataset.p));canvas.scrollIntoView({block:'center'});};
+function trend(){
+ const can=el('trend');if(!can.clientWidth)return;const w=can.clientWidth,h=can.clientHeight,dp=dpr(),c=can.getContext('2d');can.width=w*dp;can.height=h*dp;c.scale(dp,dp);
+ const rows=db.runs.filter(r=>r.xe135_cal!=null),xs=rows.map(r=>r.n),ys=rows.flatMap(r=>[r.xe135,r.xe135_cal]);
+ if(!rows.length)return;const ymin=Math.floor((Math.min(...ys)-.05)*5)/5,ymax=Math.ceil((Math.max(...ys)+.05)*5)/5;
+ const left=55,right=w-18,top=27,base=h-38,minX=Math.min(...xs)-.3,maxX=Math.max(...xs)+.3;
+ const x=n=>left+(n-minX)/(maxX-minX)*(right-left),y=v=>base-(v-ymin)/(ymax-ymin)*(base-top);
+ c.font='13px "Segoe UI",sans-serif';for(const t of ticks(ymin,ymax,6)){c.strokeStyle='#d5dfe6';c.beginPath();c.moveTo(left,y(t));c.lineTo(right,y(t));c.stroke();c.fillStyle='#284258';c.fillText(String(t),7,y(t)+4);}
+ ["xe135","xe135_cal"].forEach((field,i)=>{let prev=null;c.strokeStyle=c.fillStyle=i?'#007361':'#9b460f';c.lineWidth=2;
+  for(const row of rows){if(prev&&row.n===prev.n+1){c.beginPath();c.moveTo(x(prev.n),y(prev[field]));c.lineTo(x(row.n),y(row[field]));c.stroke();}
+   c.beginPath();c.arc(x(row.n),y(row[field]),4,0,Math.PI*2);c.fill();prev=row;}});
+ c.fillStyle='#243e53';c.textAlign='center';const every=Math.max(1,Math.ceil(rows.length/(w<500?10:20)));rows.forEach((r,i)=>{if(i%every===0)c.fillText(r.n,x(r.n),base+17);});
+ c.fillText('Run',w/2,h-3);c.textAlign='left';c.fillStyle='#9b460f';c.fillText('¹³⁵Xe measured Z',left,16);c.fillStyle='#007361';c.fillText('¹³⁵Xe calibrated Z',left+142,16);
+}
+function initCal(){
+ const rows=db.runs.filter(r=>r.gain), accepted=rows.filter(r=>r.status==='accepted');
+ el('calSummary').textContent='Reference run '+db.anchor.run+' · '+accepted.length+' accepted runs · excluded runs '+db.excluded.join(', ')+'.';
+ el('calRows').innerHTML=db.runs.map(r=>'<tr><td><button class="pick" data-run="'+r.n+'">'+r.n+'</button></td><td>'+esc(r.status+(r.reason?' · '+r.reason:''))+'</td><td>'+comma(r.z_counts)+'</td><td>'+fmt(r.gain,7)+'</td>'+['xe135','xe135_cal','xe136','xe136_cal','upper_res','offset_res'].map(k=>'<td>'+fmt(r[k],3)+'</td>').join('')+'</tr>').join('');
+ el('calRows').onclick=e=>{const t=e.target.closest('[data-run]');if(!t||!specMap.has('r'+t.dataset.run))return;el('dataset').value='r'+t.dataset.run;tab('map');changeDataset();};
+ el('methodBody').innerHTML='<p><b>Run registration.</b> Eleven Q-selected A/q windows define Z-profile templates on 49 ≤ Z ≤ 61. Each run’s median A/q displacement adjusts the extraction windows. A band-pass filter removes the local smooth background before the gain scan. The source A/q and Q bins are retained.</p>'+
+ '<p><b>Absolute anchor and checks.</b> Run '+db.anchor.run+' has a ¹³⁵Xe centroid of '+fmt(db.anchor.anchor,5)+' before anchoring to Z = 54. Both Xe windows are held out of the relative fit. ¹³⁶Xe checks the Z scale independently, and seven separate Q-selected windows at 63 ≤ Z ≤ 71 compare multiplicative gain and additive shift. Other elements inherit this one-point absolute scale.</p>'+
+ '<p><b>Saving and merging.</b> Z<sub>cal</sub> = g<sub>run</sub> × Z<sub>input</sub>. The corrected spectra share a grid with 0.035 Z bins. For histogram-only rebinning, counts are distributed by bin overlap with cumulative integer rounding within each A/q column. Each column keeps its total. The merged spectrum is the bin-by-bin sum of the accepted corrected runs. For a final event replay, apply the gain to the same baseline Z coefficients before histogramming.</p>'+
+ '<p><b>Isotope matching.</b> Peak detection uses a smoothed copy of the accepted Z sum. The displayed spectrum retains its integer bin counts. To transfer a Q-catalog assignment, the algorithm compares the Z peak with a populated Q group using a joint distance cut. For nominal upper-band candidates the selector sets the allowed difference between measured A/q and A/(Z − retained electrons). The standard half-width is ±'+standardWindow+'. Each charge hypothesis also requires a nuclear Z match within ±'+db.upper.zTol.toFixed(2)+' and a populated upper Q group within '+db.upper.groupTol.toFixed(4)+' in measured A/q. The targeted Tb feature is tested separately from the resolved peak catalog.</p>';
+}
+function tab(name){priorTab=name;for(const tag of ['map','cal','ref'])el(tag).hidden=tag!==name;for(const b of document.querySelectorAll('nav button'))b.classList.toggle('active',b.dataset.tab===name);
+ if(name==='ref'&&!frame){frame=document.createElement('iframe');frame.title='Earlier e25024 ARIS Q–A/q group map';el('frameHost').appendChild(frame);
+  const bytes=Uint8Array.from(atob(db.referenceHtml),c=>c.charCodeAt(0));
+  let html=new TextDecoder().decode(bytes);
+  if(db.referenceBase){
+   const base=document.createElement('base');base.setAttribute('href',db.referenceBase);
+   html=html.replace(/<head\b[^>]*>/i,head=>head+base.outerHTML);
+  }
+  frame.srcdoc=html;}
+ requestAnimationFrame(()=>{if(name==='cal')trend();if(name==='map')draw();});}
+for(const b of document.querySelectorAll('nav button'))b.onclick=()=>tab(b.dataset.tab);
+el('search').onsubmit=e=>{e.preventDefault();search();};el('ion').onchange=()=>search();
+function applyWindow(key){
+ const view=profiles[key];if(!view)return;
+ windowKey=key;
+ for(const input of el('windowOptions').querySelectorAll('input'))input.checked=input.value===key;
+ activePeaks=db.peaks.map(p=>view.peaks[p.id]?{...p,...view.peaks[p.id]}:p);
+ if(view.extra)activePeaks.push(view.extra);
+ activeGroups=db.qgroups.map(g=>view.links[g.id]?{...g,links:view.links[g.id]}:g);
+ peakMap=byId(activePeaks);qMap=byId(activeGroups);
+ if(current)current=(layer==='q'?qMap:peakMap).get(current.id)||null;
+ if(cache)delete cache.amePeaks;
+ ame.pointKey=null;
+ const u=view.summary,info=db.datasets[0].info,linked=activePeaks.filter(p=>!p.targeted&&p.ions.length).length;
+ el('summary').textContent=info.runs.length+' accepted runs · '+comma(info.z_counts)+' Z counts · '+linked+' of '+db.peaks.length+' resolved peaks have isotope matches.';
+ el('upperSummary').textContent=u.matched+' of '+u.total+' resolved peaks have candidates within ±'+key+' of nominal A/q. '+u.alternatives+' peaks admit multiple charge states.'+
+   (view.extra?' One additional targeted feature passes this window.':'')+
+   (u.withoutZ.length?' Q groups without a resolved Z counterpart here include '+u.withoutZ.join(', ')+'.':'');
+ el('tbView').hidden=!Object.keys(tbTargets).length;
+ el('tbSummary').replaceChildren();
+ for(const [id,t] of Object.entries(tbTargets)){
+  const row=document.createElement('div'),fits=peakMap.get(id)?.ions.some(i=>i.ion===t.ion);
+  const status=fits?'passes':Math.abs(t.dx)>Number(key)?'outside':'no Z/Q match';
+  row.textContent=id+(id==='Tb-R'?' (targeted)':'')+' · '+iso(t.ion)+' · Δ(A/q) '+(t.dx>=0?'+':'')+fmt(t.dx,5)+' · '+status;el('tbSummary').append(row);
+ }
+ fillNames();fillPeaks();el('matches').replaceChildren();
+ if(cache){if(el('ion').value.trim())search(false);else{peakDetails(current);draw();}}
+}
+el('windowOptions').onchange=e=>applyWindow(e.target.value);
+function keepFocus(){
+ const old=current,wasQ=layer==='q';changeDataset();
+ if(layer==='zr'&&!ds.info.gain)return;
+ if(el('ion').value.trim()){search();return;}
+ if(!old)return;
+ if(wasQ===(layer==='q')){focusEntry(old,false);return;}
+ const linked=layer==='q'?qMap.get(old.ions?.[0]?.group):peakMap.get(old.links?.[0]?.peak);
+ if(linked)focusEntry(linked);
+}
+function upperView(preset=true){
+ if(layer==='q'||(layer==='zr'&&!ds.info.gain)){
+  if(!ds.zc)el('dataset').value='sum';el('layer').value='zc';changeDataset();
+ }
+ el('region').value='upper';el('charge').value='all';el('unknown').checked=true;
+ if(preset){ame.node('mode').value='limit';ame.node('ion').value='all';ame.node('scale').value='nominal';
+   ame.activeRow=null;ame.lookupMessage='';ame.picked='';ame.pointKey=null;ame.configure();}
+ el('filter').value='upper';fillPeaks();region();
+}
+function tbView(useTestWindow=false){
+ el('ion').value='';el('matches').replaceChildren();current=null;ame.activeRow=null;
+ if(layer==='q'||(layer==='zr'&&!ds.info.gain)){
+  if(!ds.zc)el('dataset').value='sum';el('layer').value='zc';changeDataset();
+ }
+ el('charge').value='all';el('labels').checked=true;el('unknown').checked=true;
+ el('region').value='tb';el('filter').value='Tb';
+ if(useTestWindow)applyWindow('0.0035');
+ fillPeaks();peakDetails(null);region();
+}
+el('dataset').onchange=keepFocus;el('layer').onchange=keepFocus;
+el('region').onchange=()=>{if(el('region').value==='upper'&&layer!=='q')upperView(false);
+ else if(el('region').value==='tb')tbView();
+ else{if(['upper','Tb'].includes(el('filter').value)){el('filter').value='';fillPeaks();}region();}};
+el('upperView').onclick=()=>upperView(true);
+el('tbView').onclick=()=>tbView(true);
+for(const k of ['charge','labels','unknown','isomers','grid','sigmaGates'])el(k).onchange=draw;
+el('countKind').onchange=fillPeaks;
+el('zoomIn').onclick=()=>zoom(.70);el('zoomOut').onclick=()=>zoom(1/.70);el('reset').onclick=()=>{el('region').value='occupied';region();};
+el('filter').oninput=fillPeaks;window.addEventListener('resize',()=>{if(priorTab==='cal')trend();else draw();});
+function spectrumPng(){
+ const out=document.createElement('canvas'),d=dpr(),margin=22*d,top=68*d;
+ const tb=el('region').value==='tb',ionRows=[];
+ if(tb)for(const [id,target] of Object.entries(tbTargets)){
+  const p=peakMap.get(id),match=p?.ions.some(i=>i.ion===target.ion),others=(p?.ions||[]).filter(i=>i.ion!==target.ion).map(i=>iso(i.ion));
+  ionRows.push(id+(p?.targeted?' (targeted feature)':'')+'   '+iso(target.ion)+(match?' passes':' outside selection')+(others.length?'   ·   also passes '+others.join(', '):''));
+ }
+ out.width=canvas.width+2*margin;out.height=canvas.height+top+(76+22*ionRows.length)*d;const c=out.getContext('2d');
+ c.fillStyle='white';c.fillRect(0,0,out.width,out.height);c.fillStyle='#18334b';c.font='bold '+(22*d)+'px sans-serif';
+ c.fillText('e25024 · '+el('plotTitle').textContent+(el('region').value==='tb'?' · Tb pair':''),margin,29*d);c.font=(14*d)+'px sans-serif';
+ c.fillText(ds.label+'   ·   '+el('charge').selectedOptions[0].textContent+'   ·   upper-band A/q window ±'+windowKey+'   ·   '+comma(layer==='q'?ds.info.q_counts:ds.info.z_counts)+' counts',margin,52*d,canvas.width);
+ c.drawImage(canvas,margin,top);
+ for(let i=0;i<ionRows.length;i++)c.fillText(ionRows[i],margin,top+canvas.height+(24+22*i)*d,canvas.width);
+ c.fillText('Log counts per bin · dark reference · blue Z-supported · purple candidate · +1 marks one additional compatible ion',margin,out.height-43*d,canvas.width);
+ if(!ame.unavailable)c.fillText(ame.caption(),margin,out.height-19*d,canvas.width);
+ return out.toDataURL('image/png');
+}
+el('savePng').onclick=()=>{
+ const a=document.createElement('a');a.download='e25024_'+ds.key+'_'+layer+'_aq'+windowKey+'.png';a.href=spectrumPng();a.click();
+};
+const params=new URLSearchParams(location.search);
+const requestedRun='r'+params.get('run');
+el('upperImageLink').hidden=!db.upperFigureAvailable;
+const requestedWindow=Number(params.get('window')).toFixed(4);
+applyWindow(Object.hasOwn(profiles,requestedWindow)?requestedWindow:standardWindow);
+el('dataset').value=specMap.has(requestedRun)?requestedRun:'sum';initCal();changeDataset();
+if(params.get('region')==='upper')upperView();
+if(params.get('region')==='tb')tbView();
+if(peakMap.has(params.get('peak')))focusEntry(peakMap.get(params.get('peak')));
+</script></body></html>

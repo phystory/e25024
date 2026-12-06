@@ -1,0 +1,10 @@
+* text=auto
+*.py text eol=lf
+*.md text eol=lf
+*.html text eol=lf
+*.js text eol=lf
+*.css text eol=lf
+*.txt text eol=lf
+*.spc -text -diff
+*.png binary
+SpecTcl_Tony/z_pid_calibration/results/*.html -diff linguist-generated=true

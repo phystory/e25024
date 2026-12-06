@@ -30,7 +30,7 @@ The diamond marks Tb-R as a targeted feature. Its density score is 3.21, below t
 
 ## Rebuild the analysis
 
-The Python build reads the [per-run SpecTcl PID exports](SpecTcl_Tony/pid_by_run/) and the [run exclusion list](SpecTcl_Tony/isom_skip_runs.txt). Run these commands from the repository root. The published snapshot was built with Python 3.12, NumPy 2.5.5, and Matplotlib 3.10.3.
+The Python build reads the [per-run SpecTcl PID exports](SpecTcl_Tony/pid_by_run/) and the [run exclusion list](SpecTcl_Tony/isom_skip_runs.txt). The [SpecTcl export script](SpecTcl_Tony/export_isom_pid.tcl) records how the two input histograms were saved. Run the commands below from the repository root. The shared snapshot was built with Python 3.12, NumPy 2.5.5, and Matplotlib 3.10.3.
 
 ```sh
 python -m pip install -r requirements.txt
