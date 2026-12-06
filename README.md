@@ -44,3 +44,5 @@ python SpecTcl_Tony/z_pid_calibration/build_z_pid.py --map-only
 ```
 
 The [results directory](SpecTcl_Tony/z_pid_calibration/results/) also contains the merged and per-run calibrated spectra, the run calibration report, the upper-band assignments, and the gross and exclusive blob integrals.
+
+In a clean rebuild, every histogram bin, isotope assignment, and gate integral matched the snapshot. The calibrated ¹³⁵Xe check for provisional run 88 was 54.01250 in the rebuild and 54.00465 in the snapshot. Its iterative centroid window places bins on the selection edge. The 0.00785 difference is less than one 0.035-wide Z bin.
